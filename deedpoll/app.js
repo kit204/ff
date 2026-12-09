@@ -1,0 +1,352 @@
+/* Deed Poll Bureau — order flow, live deed preview, motion */
+(() => {
+  "use strict";
+  document.documentElement.classList.add("js");
+
+  // Where the finished order goes. Set window.DPB_CHECKOUT_URL (e.g. a Stripe Checkout
+  // session endpoint on your server) and the order is POSTed there as JSON; the endpoint
+  // should answer { url } and the visitor is sent on to pay.
+  const CHECKOUT_URL = window.DPB_CHECKOUT_URL || "";
+
+  const PLANS = {
+    essential: { name: "Essential", price: 24, originals: 1 },
+    complete:  { name: "Complete",  price: 39, originals: 5 },
+    premium:   { name: "Premium",   price: 59, originals: 10 },
+  };
+  const EXTRA_ORIGINAL = 3;
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const form = $("#orderForm");
+  const heroName = $("#heroName");
+  const heroWord = $("#heroWord");
+  const newName = $("#newName");
+  const oldName = $("#oldName");
+  const deedBody = $("#deedBody");
+  let extraCount = 0;
+
+  /* ---------------- helpers ---------------- */
+  const clean = (s) => s.replace(/\s+/g, " ").trim();
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const NAME_RE = /^[A-Za-zÀ-ÖØ-öø-ÿ'’\- ]+$/;
+  const validName = (s) => NAME_RE.test(s) && s.split(" ").filter((w) => w.replace(/[-'’]/g, "").length).length >= 2;
+  const POSTCODE_RE = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
+  const money = (n) => "£" + n.toFixed(2);
+
+  /* ---------------- hero: the giant word is the new name ---------------- */
+  let swapTimer;
+  function setHeroWord(v) {
+    const text = clean(v) || "New name";
+    if (heroWord.textContent === text) return;
+    heroWord.parentElement.classList.add("swap");
+    clearTimeout(swapTimer);
+    swapTimer = setTimeout(() => heroWord.parentElement.classList.remove("swap"), 120);
+    heroWord.textContent = text;
+  }
+  heroName.addEventListener("input", () => {
+    setHeroWord(heroName.value);
+    newName.value = heroName.value;
+    renderDeed("new");
+  });
+  $("#heroForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    newName.value = clean(heroName.value);
+    renderDeed();
+    goToOrder(heroName.value ? oldName : newName);
+  });
+
+  function goToOrder(focusEl) {
+    showStep("names");
+    $("#order").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    setTimeout(() => focusEl && focusEl.focus({ preventScroll: true }), 500);
+  }
+
+  /* ---------------- pricing buttons choose a plan ---------------- */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-choose]");
+    if (!a) return;
+    e.preventDefault();
+    const radio = form.querySelector(`input[name="plan"][value="${a.dataset.choose}"]`);
+    if (radio) radio.checked = true;
+    updateTotal();
+    goToOrder(newName.value ? oldName : newName);
+  });
+
+  /* ---------------- who: self or child ---------------- */
+  function isChild() { return form.who.value === "child"; }
+  function applyWho() {
+    const child = isChild();
+    $$(".child-only", form).forEach((el) => (el.hidden = !child));
+    $$(".self-only", form).forEach((el) => (el.hidden = child));
+    renderDeed();
+  }
+  $$('input[name="who"]').forEach((r) => r.addEventListener("change", applyWho));
+
+  /* ---------------- live deed ---------------- */
+  const v = (val, placeholder, key) =>
+    `<span class="v${val ? "" : " empty"}" data-k="${key}">${val ? esc(val) : placeholder}</span>`;
+
+  let lastChanged = null;
+  function renderDeed(changed) {
+    const n = clean(newName.value);
+    const o = clean(oldName.value);
+    const parent = clean($("#parentName").value);
+    const addrParts = [clean($("#addr1").value), clean($("#town").value), clean($("#postcode").value).toUpperCase()].filter(Boolean);
+    const addr = addrParts.join(", ");
+    const british = form.british.value === "yes";
+
+    const N = v(n, "your new name", "new");
+    const O = v(o, "your current name", "old");
+    const A = v(addr, "your address", "addr");
+
+    let html;
+    if (isChild()) {
+      const P = v(parent, "your name", "parent");
+      html = `
+        <p>By this deed of change of name made by me, ${P} of ${A}, as parent with parental responsibility, on behalf of my child ${N}${british ? ", a British citizen," : ""} formerly known as ${O}.</p>
+        <p>I absolutely and entirely renounce, relinquish and abandon on my child's behalf the use of the former name ${O} and assume, adopt and determine to take and use from the date hereof the name ${N} in substitution for the former name.</p>
+        <p>I authorise and require all persons at all times to designate, describe and address my child by the adopted name ${N}.</p>
+        <p>Signed as a deed this ____ day of ______________ 20___.</p>`;
+    } else {
+      html = `
+        <p>By this deed of change of name made by myself the undersigned ${N} of ${A}${british ? ", a British citizen," : ""} formerly known as ${O}, I hereby declare as follows:</p>
+        <p>I absolutely and entirely renounce, relinquish and abandon the use of my said former name ${O} and assume, adopt and determine to take and use from the date hereof the name ${N} in substitution for my former name.</p>
+        <p>I shall at all times hereafter in all records, deeds, documents and other writings, and in all actions, proceedings, dealings and transactions, use and subscribe the said name ${N} as my name.</p>
+        <p>I authorise and require all persons at all times to designate, describe and address me by the adopted name ${N}.</p>
+        <p>Signed as a deed this ____ day of ______________ 20___.</p>`;
+    }
+    deedBody.innerHTML = html;
+    $$('.deed-sign [data-f="new"]').forEach((b) => (b.textContent = n));
+    $$('.deed-sign [data-f="old"]').forEach((b) => (b.textContent = o));
+    const sigOld = $('.deed-sign [data-f="old"]').closest(".sig-cap");
+    const sigNew = $('.deed-sign [data-f="new"]').closest(".sig-cap");
+    if (isChild()) {
+      sigNew.firstChild.textContent = "Signed by the parent: ";
+      $('.deed-sign [data-f="new"]').textContent = parent;
+      sigOld.firstChild.textContent = "Second parent, if any, signs here";
+      $('.deed-sign [data-f="old"]').textContent = "";
+    } else {
+      sigNew.firstChild.textContent = "Signed in the new name: ";
+      sigOld.firstChild.textContent = "Signed in the former name: ";
+    }
+
+    if (changed) {
+      $$(`.v[data-k="${changed}"]`, deedBody).forEach((el) => {
+        el.classList.add("flash");
+        setTimeout(() => el.classList.remove("flash"), 30);
+      });
+    }
+  }
+
+  const fieldKey = { newName: "new", oldName: "old", parentName: "parent", addr1: "addr", town: "addr", postcode: "addr" };
+  form.addEventListener("input", (e) => {
+    const k = fieldKey[e.target.id];
+    if (e.target.id === "newName") { heroName.value = e.target.value; setHeroWord(e.target.value); }
+    const f = e.target.closest(".field");
+    if (f && f.classList.contains("invalid")) validateField(e.target);
+    if (k || e.target.name === "british") renderDeed(k);
+  });
+  form.addEventListener("change", (e) => {
+    if (e.target.name === "british") renderDeed();
+    if (["plan", "special", "passport", "folder"].includes(e.target.name)) updateTotal();
+  });
+
+  /* ---------------- validation ---------------- */
+  function check(input) {
+    const val = clean(input.value);
+    switch (input.id) {
+      case "oldName": case "newName": return validName(val);
+      case "parentName": return !isChild() || validName(val);
+      case "addr1": case "town": return val.length >= 2;
+      case "postcode": return POSTCODE_RE.test(val);
+      case "email": return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+      default: return true;
+    }
+  }
+  function validateField(input) {
+    const ok = check(input);
+    const f = input.closest(".field");
+    f.classList.toggle("invalid", !ok);
+    const err = $(".error", f);
+    if (err) err.hidden = ok;
+    input.setAttribute("aria-invalid", String(!ok));
+    return ok;
+  }
+  function validateStep(step) {
+    const inputs = $$("input[type=text], input[type=email]", step).filter((i) => !i.closest("[hidden]"));
+    let first = null;
+    inputs.forEach((i) => { if (!validateField(i) && !first) first = i; });
+    if (first) first.focus();
+    return !first;
+  }
+
+  /* ---------------- steps ---------------- */
+  const ORDER = ["names", "details", "package"];
+  function showStep(name) {
+    $$(".step", form).forEach((s) => (s.hidden = s.dataset.step !== name));
+    const idx = ORDER.indexOf(name);
+    $$(".order-steps [data-stepname]").forEach((s) => {
+      const i = ORDER.indexOf(s.dataset.stepname);
+      s.classList.toggle("on", i === idx);
+      s.classList.toggle("done-step", idx === -1 || i < idx);
+    });
+  }
+  function current() { return $(".step:not([hidden])", form); }
+
+  form.addEventListener("click", (e) => {
+    if (e.target.closest("[data-next]")) {
+      const step = current();
+      if (!validateStep(step)) return;
+      const next = ORDER[ORDER.indexOf(step.dataset.step) + 1];
+      showStep(next);
+      const firstInput = $("input:not([type=radio]):not([type=checkbox])", current()) || $("input", current());
+      if (firstInput) firstInput.focus({ preventScroll: true });
+      if (current().getBoundingClientRect().top < 0) $("#order").scrollIntoView({ behavior: "smooth" });
+    }
+    if (e.target.closest("[data-back]")) {
+      const step = current();
+      showStep(ORDER[ORDER.indexOf(step.dataset.step) - 1]);
+    }
+    const q = e.target.closest("[data-qty]");
+    if (q) {
+      extraCount = Math.max(0, Math.min(20, extraCount + Number(q.dataset.qty)));
+      $("#extraCount").textContent = extraCount;
+      updateTotal();
+    }
+  });
+
+  // Enter in a text field moves to the next step instead of submitting early
+  form.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || e.target.tagName !== "INPUT" || e.target.type === "checkbox") return;
+    const step = current();
+    if (step.dataset.step !== "package") {
+      e.preventDefault();
+      $("[data-next]", step).click();
+    }
+  });
+
+  /* ---------------- totals & upsells ---------------- */
+  function order() {
+    const plan = PLANS[form.plan.value];
+    const extras = [];
+    if (extraCount) extras.push({ item: `${extraCount} extra original${extraCount > 1 ? "s" : ""}`, price: extraCount * EXTRA_ORIGINAL });
+    if (form.special.checked && form.plan.value !== "premium") extras.push({ item: "Special Delivery", price: 9.95 });
+    if (form.passport.checked) extras.push({ item: "Passport application check", price: 19 });
+    if (form.folder.checked) extras.push({ item: "Keepsake folder", price: 6 });
+    const total = plan.price + extras.reduce((s, x) => s + x.price, 0);
+    return { plan, extras, total };
+  }
+  function updateTotal() {
+    // Premium already includes Special Delivery
+    const premium = form.plan.value === "premium";
+    $('[data-extra="special"]').hidden = premium;
+    const { total } = order();
+    $("#total").textContent = money(total);
+    $("#payBtn").textContent = `Continue to secure payment, ${money(total)}`;
+  }
+
+  /* ---------------- submit ---------------- */
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const o = order();
+    const payload = {
+      who: form.who.value,
+      parentName: clean($("#parentName").value),
+      oldName: clean(oldName.value),
+      newName: clean(newName.value),
+      address: { line1: clean($("#addr1").value), town: clean($("#town").value), postcode: clean($("#postcode").value).toUpperCase() },
+      britishCitizen: form.british.value === "yes",
+      email: clean($("#email").value),
+      plan: form.plan.value,
+      extraOriginals: extraCount,
+      specialDelivery: form.special.checked && form.plan.value !== "premium",
+      passportCheck: form.passport.checked,
+      keepsakeFolder: form.folder.checked,
+      totalPence: Math.round(o.total * 100),
+    };
+
+    const btn = $("#payBtn");
+    if (CHECKOUT_URL) {
+      btn.disabled = true; btn.textContent = "Taking you to payment…";
+      try {
+        const res = await fetch(CHECKOUT_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        const data = await res.json();
+        if (data.url) { location.href = data.url; return; }
+        throw new Error("No checkout URL returned");
+      } catch (err) {
+        btn.disabled = false; updateTotal();
+        alert("Sorry, we couldn't open the payment page. Please try again, or email hello@deedpollbureau.co.uk.");
+        return;
+      }
+    }
+
+    // No payment endpoint configured yet: show the summary.
+    const lines = [`${o.plan.name} package, ${o.plan.originals} original${o.plan.originals > 1 ? "s" : ""}: ${money(o.plan.price)}`]
+      .concat(o.extras.map((x) => `${x.item}: ${money(x.price)}`));
+    $("#doneSummary").innerHTML =
+      `<strong>${esc(payload.newName)}</strong>, formerly ${esc(payload.oldName)}.<br>` +
+      lines.map(esc).join("<br>") + `<br><strong>Total ${money(o.total)}</strong>`;
+    $("#doneNote").textContent = "Payment isn't connected on this preview yet, so no money has been taken.";
+    showStep("done");
+    $('[data-step="done"]').hidden = false;
+    $('[data-step="done"]').focus();
+  });
+
+  /* ---------------- pricing table → phone blocks ---------------- */
+  (function buildMobilePlans() {
+    const table = $(".plans");
+    const rows = $$("tbody tr:not(.plans-cta)", table);
+    const heads = $$("thead .plan-head", table);
+    const wrap = document.createElement("div");
+    wrap.className = "mobile-plans";
+    heads.forEach((h, i) => {
+      const rec = h.classList.contains("rec");
+      const div = document.createElement("div");
+      div.className = "mplan" + (rec ? " rec" : "");
+      const dl = rows.map((r) => `<div><dt>${r.cells[0].textContent}</dt><dd>${r.cells[i + 1].textContent}</dd></div>`).join("");
+      const btn = $$(".plans-cta a", table)[i];
+      div.innerHTML =
+        `<h3 class="mplan-head"><span>${$(".plan-name", h).textContent}</span><span>${$(".plan-price", h).textContent}</span></h3>` +
+        (rec ? `<span class="mplan-tag">Chosen by most people</span>` : "") +
+        `<dl>${dl}</dl><a class="btn btn-ink" href="#order" data-choose="${btn.dataset.choose}">${btn.textContent}</a>`;
+      wrap.appendChild(div);
+    });
+    table.after(wrap);
+  })();
+
+  /* ---------------- entrances ---------------- */
+  const groups = [
+    ["#accepted", ".stepped span, .proof-intro, .accept-table"],
+    ["#how", ".stair"],
+    ["#pricing", ".plans, .mobile-plans, .why-five"],
+    ["#order", ".order-head h2, .order-steps, .order-form, .deed-wrap"],
+    ["#about", ".zigzag span, .split-foot, .reason"],
+    ["#faq", "h2, details"],
+    [".cta", "h2, .cta-foot"],
+  ];
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("in");
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    groups.forEach(([sec, sel]) => {
+      const root = $(sec);
+      if (!root) return;
+      $$(sel, root).forEach((el, i) => {
+        el.classList.add("rise");
+        el.style.setProperty("--i", Math.min(i, 8));
+        io.observe(el);
+      });
+    });
+    // safety: never leave content hidden
+    setTimeout(() => $$(".rise:not(.in)").forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in");
+    }), 2500);
+  }
+
+  applyWho();
+  updateTotal();
+})();
