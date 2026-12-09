@@ -13,7 +13,6 @@
     complete:  { name: "Complete",  price: 39, originals: 5 },
     premium:   { name: "Premium",   price: 59, originals: 10 },
   };
-  const EXTRA_ORIGINAL = 3;
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -23,7 +22,6 @@
   const newName = $("#newName");
   const oldName = $("#oldName");
   const deedBody = $("#deedBody");
-  let extraCount = 0;
 
   /* ---------------- helpers ---------------- */
   const clean = (s) => s.replace(/\s+/g, " ").trim();
@@ -143,7 +141,7 @@
   });
   form.addEventListener("change", (e) => {
     if (e.target.name === "british") renderDeed();
-    if (["plan", "postage", "passport", "folder"].includes(e.target.name)) updateTotal();
+    if (["plan", "postage"].includes(e.target.name)) updateTotal();
   });
 
   /* ---------------- validation ---------------- */
@@ -202,12 +200,6 @@
       const step = current();
       showStep(ORDER[ORDER.indexOf(step.dataset.step) - 1]);
     }
-    const q = e.target.closest("[data-qty]");
-    if (q) {
-      extraCount = Math.max(0, Math.min(20, extraCount + Number(q.dataset.qty)));
-      $("#extraCount").textContent = extraCount;
-      updateTotal();
-    }
   });
 
   // Enter in a text field moves to the next step instead of submitting early
@@ -224,9 +216,6 @@
   function order() {
     const plan = PLANS[form.plan.value];
     const extras = [];
-    if (extraCount) extras.push({ item: `${extraCount} extra original${extraCount > 1 ? "s" : ""}`, price: extraCount * EXTRA_ORIGINAL });
-    if (form.passport.checked) extras.push({ item: "Passport application check", price: 19 });
-    if (form.folder.checked) extras.push({ item: "Keepsake folder", price: 6 });
     // Postage: Premium includes next-day delivery; otherwise 2nd class £2.99 or next day £10
     const premium = form.plan.value === "premium";
     const postage = premium
@@ -260,10 +249,7 @@
       britishCitizen: form.british.value === "yes",
       email: clean($("#email").value),
       plan: form.plan.value,
-      extraOriginals: extraCount,
       delivery: o.postage.method,
-      passportCheck: form.passport.checked,
-      keepsakeFolder: form.folder.checked,
       totalPence: Math.round(o.total * 100),
     };
 
