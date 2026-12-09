@@ -3,10 +3,16 @@
   "use strict";
   document.documentElement.classList.add("js");
 
-  // Where the finished order goes. Set window.DPB_CHECKOUT_URL (e.g. a Stripe Checkout
-  // session endpoint on your server) and the order is POSTed there as JSON; the endpoint
-  // should answer { url } and the visitor is sent on to pay.
-  const CHECKOUT_URL = window.DPB_CHECKOUT_URL || "";
+  // Where orders go. The server (server/server.js) fills in <meta name="sdp-api"> with "/api" when it
+  // serves this page; opened any other way (a static preview), the form works but saves nothing.
+  const API = document.querySelector('meta[name="sdp-api"]')?.content || window.DPB_API || "";
+  // One id per visit, so a part-finished order is updated rather than saved twice.
+  let cartId = null;
+  try { cartId = sessionStorage.getItem("sdpCart"); } catch {}
+  if (!cartId) {
+    cartId = (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`).replace(/[^\w-]/g, "");
+    try { sessionStorage.setItem("sdpCart", cartId); } catch {}
+  }
 
   const PLANS = {
     essential: { name: "Essential", price: 15, originals: 1 },
@@ -162,7 +168,7 @@
   });
   form.addEventListener("change", (e) => {
     if (e.target.name === "british") renderDeed();
-    if (["plan", "postage"].includes(e.target.name)) updateTotal();
+    if (["plan", "postage"].includes(e.target.name)) { updateTotal(); if (current()?.dataset.step === "package") saveCartSoon(); }
   });
 
   /* ---------------- validation ---------------- */
@@ -219,6 +225,7 @@
       if (!validateStep(step)) return;
       const next = ORDER[ORDER.indexOf(step.dataset.step) + 1];
       showStep(next);
+      if (next === "package") saveCart();
       const firstInput = $("input:not([type=radio]):not([type=checkbox])", current()) || $("input", current());
       if (firstInput) firstInput.focus({ preventScroll: true });
       if (current().getBoundingClientRect().top < 0) $("#order").scrollIntoView({ behavior: "smooth" });
@@ -265,10 +272,10 @@
   }
 
   /* ---------------- submit ---------------- */
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
+  function payload() {
     const o = order();
-    const payload = {
+    return {
+      cartId,
       who: form.who.value,
       parentName: clean($("#parentName").value),
       oldName: clean(oldName.value),
@@ -280,33 +287,60 @@
       delivery: o.postage.method,
       totalPence: Math.round(o.total * 100),
     };
+  }
+  // Save what's been entered once we have an email, so an unfinished order can be followed up.
+  function saveCart() {
+    if (!API) return;
+    fetch(`${API}/cart`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload()), keepalive: true }).catch(() => {});
+  }
+  let cartTimer;
+  function saveCartSoon() { clearTimeout(cartTimer); cartTimer = setTimeout(saveCart, 800); }
 
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const o = order();
+    const data = payload();
     const btn = $("#payBtn");
-    if (CHECKOUT_URL) {
+    let savedRef = "";
+    if (API) {
       btn.disabled = true; btn.textContent = "Taking you to payment…";
       try {
-        const res = await fetch(CHECKOUT_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-        const data = await res.json();
-        if (data.url) { location.href = data.url; return; }
-        throw new Error("No checkout URL returned");
+        const res = await fetch(`${API}/checkout`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(out.error || "Checkout failed");
+        if (out.url) { location.href = out.url; return; }
+        savedRef = out.ref || "";
+        try { sessionStorage.removeItem("sdpCart"); } catch {}
+        btn.disabled = false; updateTotal();
       } catch (err) {
         btn.disabled = false; updateTotal();
         alert("Sorry, we couldn't open the payment page. Please try again, or email hello@simplydeedpoll.co.uk.");
         return;
       }
     }
-
     // No payment endpoint configured yet: show the summary.
     const lines = [`${o.plan.name} package, ${o.plan.originals} original${o.plan.originals > 1 ? "s" : ""}: ${money(o.plan.price)}`]
       .concat(o.extras.map((x) => `${x.item}: ${x.price ? money(x.price) : "free"}`));
     $("#doneSummary").innerHTML =
-      `<strong>${esc(payload.newName)}</strong>, formerly ${esc(payload.oldName)}.<br>` +
+      `<strong>${esc(data.newName)}</strong>, formerly ${esc(data.oldName)}.<br>` +
       lines.map(esc).join("<br>") + `<br><strong>Total ${money(o.total)}</strong>`;
-    $("#doneNote").textContent = "Payment isn't connected on this preview yet, so no money has been taken.";
+    $("#doneNote").textContent = savedRef
+      ? `Your order number is ${savedRef}. Card payment isn't switched on yet, so we'll email you to arrange payment before we print.`
+      : "Payment isn't connected on this preview yet, so no money has been taken.";
     showStep("done");
     $('[data-step="done"]').hidden = false;
     $('[data-step="done"]').focus();
   });
+
+  // Back from Stripe after paying: show the thank-you step.
+  const paidRef = new URLSearchParams(location.search).get("paid");
+  if (paidRef && /^SDP-\d+$/.test(paidRef)) {
+    try { sessionStorage.removeItem("sdpCart"); } catch {}
+    $("#doneSummary").innerHTML = `Payment received. Your order number is <strong>${esc(paidRef)}</strong>.`;
+    $("#doneNote").textContent = "We'll email you a proof to check before we print, and your free e-book.";
+    showStep("done");
+    requestAnimationFrame(() => $("#order").scrollIntoView());
+  }
 
   /* ---------------- pricing table → phone blocks ---------------- */
   (function buildMobilePlans() {

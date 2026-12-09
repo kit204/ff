@@ -410,6 +410,7 @@ For any privacy question, email hello@simplydeedpoll.co.uk.
 - Your email address.
 - Your order: the package, delivery option and amount paid.
 - Messages you send us.
+- If you start an order and leave before paying, the details you entered up to that point, once you have given your email address.
 
 Card payments are handled by our payment provider, [payment provider, e.g. Stripe]. We never see or store your full card number.
 
@@ -420,6 +421,7 @@ Card payments are handled by our payment provider, [payment provider, e.g. Strip
 - **To keep accounting and tax records.** This is a legal obligation.
 - **To reprint a deed poll if you ask, and to deal with any claim under our guarantee.** This is our legitimate interest in providing the service you bought.
 - **To prevent fraud and misuse of our service.** This is our legitimate interest.
+- **If you leave an order unfinished, to email you once to help you finish it.** This is our legitimate interest in completing the order you started. You can ask us not to, and every email tells you how.
 
 We don't send marketing emails unless you have opted in, and you can opt out at any time.
 
@@ -443,7 +445,7 @@ We never sell your information. Where a provider stores data outside the UK, we 
 ### How long we keep it
 
 
-We keep order details for [6] years after your order so that we can reprint your deed poll and meet our accounting obligations. Messages with our support team are kept for [2] years. You can ask us to delete your details sooner, unless we must keep them by law.
+We keep order details for [6] years after your order so that we can reprint your deed poll and meet our accounting obligations. Messages with our support team are kept for [2] years. Details from an order that was never paid for are deleted after 30 days. You can ask us to delete your details sooner, unless we must keep them by law.
 
 
 ### Your rights

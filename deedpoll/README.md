@@ -1,29 +1,70 @@
-# Simply Deed Poll: website
+# Simply Deed Poll: website, orders and admin
 
-A static site (plain HTML, CSS and JS, with no build step). Open `index.html` in a browser, or serve the folder:
+One small Node server runs the website, takes orders and runs the admin. It needs **Node 22.5 or later**
+and nothing else: there are no packages to install. Orders are kept in one SQLite file in `data/`.
 
 ```bash
-npx serve deedpoll    # or: python3 -m http.server -d deedpoll
+cd deedpoll
+npm run set-password   # choose the admin password (12+ characters)
+npm start              # http://localhost:3000, admin at http://localhost:3000/admin
+npm run seed           # optional: fill an empty database with sample orders to try the admin
 ```
 
+## The admin (`/admin`)
+- **Today**: every paid order by stage (to proof, waiting on customer, to print, to post), next-day orders
+  flagged first, the last 30 days of orders, takings and unfinished orders, and the latest unfinished orders.
+- **Orders**: search by name, order number, email or postcode, with a tab for each stage.
+- **An order**: move it to the next stage, edit names or address, add a Royal Mail tracking number and notes,
+  see its history, and open the deed poll.
+- **Deed poll**: the full legal wording on an A4 page, ready to print (or with a PROOF mark, to save as a
+  PDF and email to the customer). There is wording for adults and for a parent on behalf of a child under 16.
+- **Not finished**: people who gave their email on the order form but didn't pay, with a ready-written
+  email and a "mark emailed" button. They are deleted automatically after 30 days.
+- **New deed poll**: make an order taken by phone or email, with a live preview of the deed.
+
+Opened without the server (for example from the file, or as a preview), the admin runs as a demo on
+sample orders and says so; nothing is saved.
+
+## Settings (environment variables)
+| Name | What it does |
+| --- | --- |
+| `PORT` | Port to listen on (default 3000) |
+| `SITE_URL` | Your public address, e.g. `https://simplydeedpoll.co.uk` (used in Stripe's return links) |
+| `COOKIE_SECURE=1` | Only send the admin sign-in cookie over HTTPS. **Set this in production.** |
+| `STRIPE_SECRET_KEY` | Turns on card payments through Stripe Checkout. Without it, orders are saved as "Not paid". |
+| `STRIPE_WEBHOOK_SECRET` | Lets Stripe confirm payments. In Stripe, add a webhook to `https://your-site/api/stripe/webhook` for the event `checkout.session.completed`. |
+| `TRUST_PROXY=1` | Behind a proxy or load balancer, read the visitor's address from `X-Forwarded-For` |
+| `DATA_DIR` | Where the database lives (default `./data`). Put it on a disk that is backed up. |
+
+## Security
+- The admin password is stored only as a scrypt hash. Sign-in lasts 12 hours; changing the password signs
+  out every device. Eight wrong passwords from one address lock it out for 15 minutes.
+- The sign-in cookie is HttpOnly and SameSite=Strict, and every change needs a header only the admin
+  script sends.
+- The server recalculates every price itself and checks every name and postcode, including turning away
+  Scottish postcodes. Only the website's own files are served: never the server code, the database or these notes.
+- Back up `data/simply-deed-poll.db` regularly. It holds customers' names and addresses.
+
+## Hosting
+Any host that runs Node 22 with a persistent disk works: a small VPS, Render or Railway with a volume,
+or Fly.io with a volume. Run it behind HTTPS and set `COOKIE_SECURE=1`, `SITE_URL` and the Stripe keys.
+
 ## Files
-- `index.html`: the page (hero, where it's accepted, how it works, prices, order form, reasons, FAQ, footer)
-- `styles.css`: all styles; colour and type tokens are at the top
-- `app.js`: the order flow (3 steps), live deed preview, totals and upsells, entrance motion
+- `index.html`, `styles.css`, `app.js`: the website and order form (it saves unfinished orders and sends
+  completed ones to `/api/checkout`)
 - `guarantee.html`, `refunds.html`, `terms.html`, `privacy.html`: policy pages
-- `brand/`: the logo (full, white, mark, favicon)
+- `admin/`: the admin (`admin.js`, `admin.css`, `deed.js` for the deed wording, `demo.js` and `sample-data.js` for demo mode, `charts.js`)
+- `server/`: `server.js` (the server), `db.js`, `auth.js`, `rules.js` (prices and checks), `seed.js`, `set-password.js`
+- `brand/`, `fonts/`: logo and the Chivo typeface (SIL Open Font License)
 - `COPY.md`: all site copy in one place
-- `fonts/`: Chivo, self-hosted (SIL Open Font License)
 
 ## Before launch
-1. **Payment.** Set `window.DPB_CHECKOUT_URL` (in a small script before `app.js`) to a server endpoint that
-   takes the order JSON, creates a Stripe Checkout session and answers `{ "url": "…" }`. Until then the form
-   shows an order summary and takes no money. The total is sent as `totalPence`; **recalculate it on the
-   server** from `plan` and `delivery`, and don't trust the browser's figure.
+1. **Payment.** Add your Stripe keys (above). Emails to customers (order confirmation, proof, e-book) aren't
+   sent automatically yet: Stripe can send receipts, and the admin opens ready-written emails for proofs and
+   unfinished orders in your email app.
 2. **Contact details.** The email address in the footer is a placeholder. There is no phone number on the site.
 3. **Service promises to confirm:** prices (£15 / £39 / £59, postage £2.99 2nd class or £10 next day, Premium includes next day), same-day dispatch
    before 3pm, 120gsm paper, 40+ letters, reprint terms, the support hours, and "accepted where it was sent".
-4. **Policy pages** (`guarantee.html`, `refunds.html`, `terms.html`, `privacy.html`) are drafts: confirm every promise, fill in the
-   [bracketed] company details on the privacy page, and have them checked by a solicitor.
-5. **Photography.** The page has no photographs yet. Good candidates are a real deed poll on a desk being
-   signed, the printed pack and envelope, and the team at work.
+4. **Policy pages** are drafts: confirm every promise, fill in the [bracketed] company details, and have
+   them checked by a solicitor, along with the deed poll wording in `admin/deed.js`.
+5. **Photography.** The page has no photographs yet.
