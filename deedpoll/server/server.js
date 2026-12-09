@@ -1,5 +1,5 @@
 // Simply Deed Poll: the website, the order API and the admin, in one small Node server.
-// No packages to install: it uses Node's built-in http, crypto and SQLite (Node 22.5 or later).
+// No packages to install: it uses Node's built-in http, crypto and SQLite (Node 22.13 or later).
 //
 //   npm run set-password     set the admin password (once)
 //   npm start                serve on http://localhost:3000 (PORT to change)

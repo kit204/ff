@@ -1,0 +1,33 @@
+# Render Blueprint for the Simply Deed Poll site, orders and admin.
+# In Render: New > Blueprint, pick this repository and branch, then fill in the values it asks for.
+services:
+  - type: web
+    name: simply-deed-poll
+    runtime: node
+    region: frankfurt          # EU data centre; UK data protection law allows EU storage
+    plan: starter              # a paid plan is needed for the disk; the free plan would lose every order
+    rootDir: deedpoll
+    buildCommand: node --version   # nothing to build or install
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeploy: true
+    numInstances: 1            # keep one: the database is a single file on the disk
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATA_DIR
+        value: /var/data
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: SITE_URL          # e.g. https://simplydeedpoll.co.uk (or the onrender.com address until the domain is set up)
+        sync: false
+      - key: STRIPE_SECRET_KEY # leave blank until Stripe is set up
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false

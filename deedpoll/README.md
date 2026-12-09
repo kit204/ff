@@ -1,6 +1,6 @@
 # Simply Deed Poll: website, orders and admin
 
-One small Node server runs the website, takes orders and runs the admin. It needs **Node 22.5 or later**
+One small Node server runs the website, takes orders and runs the admin. It needs **Node 22.13 or later**
 and nothing else: there are no packages to install. Orders are kept in one SQLite file in `data/`.
 
 ```bash
@@ -44,9 +44,18 @@ sample orders and says so; nothing is saved.
   Scottish postcodes. Only the website's own files are served: never the server code, the database or these notes.
 - Back up `data/simply-deed-poll.db` regularly. It holds customers' names and addresses.
 
-## Hosting
-Any host that runs Node 22 with a persistent disk works: a small VPS, Render or Railway with a volume,
-or Fly.io with a volume. Run it behind HTTPS and set `COOKIE_SECURE=1`, `SITE_URL` and the Stripe keys.
+## Hosting on Render
+`render.yaml` at the top of the repository sets everything up: a web service in Frankfurt on the Starter
+plan, a 1 GB disk for the database (with Render's daily snapshots as backups), and the settings above.
+
+1. In Render, choose **New > Blueprint**, connect GitHub and pick this repository and branch.
+2. Fill in what it asks for: `SITE_URL` (your onrender.com address for now, your own domain later). Leave
+   the Stripe keys blank until Stripe is set up.
+3. When the first deploy finishes, open the service's **Shell** tab and run `npm run set-password`.
+4. Add your domain under **Settings > Custom Domains** and add the DNS records Render shows at your
+   domain registrar. Then change `SITE_URL` to `https://simplydeedpoll.co.uk`.
+
+Keep it to one instance: the database is a single file on one disk.
 
 ## Files
 - `index.html`, `styles.css`, `app.js`: the website and order form (it saves unfinished orders and sends

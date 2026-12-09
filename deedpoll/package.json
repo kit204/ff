@@ -2,7 +2,7 @@
   "name": "simply-deed-poll",
   "private": true,
   "description": "Simply Deed Poll website, order API and admin",
-  "engines": { "node": ">=22.5" },
+  "engines": { "node": ">=22.13" },
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server/server.js",
     "set-password": "node --disable-warning=ExperimentalWarning server/set-password.js",
