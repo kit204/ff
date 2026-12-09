@@ -4,19 +4,19 @@
 @font-face { font-family: "Chivo"; font-weight: 900; font-style: normal; font-display: swap; src: url("fonts/chivo-latin-900-normal.woff2") format("woff2"); }
 
 :root {
-  --bg: #f6f6f4;
+  --bg: #f4f4f2;
   --surface: #e8ebf0;
-  --ink: #10233f;
+  --ink: #15213f;
   --muted: #4f5d70;
-  --accent: #b3261e;
-  --accent-hover: #951d16;
+  --accent: #a3312a;
+  --accent-hover: #8a2822;
   --accent-ink: #ffffff;
-  --blue: #2b4c7e;
-  --field-1: #10233f;  --field-1-ink: #ffffff;
-  --field-1-step: #1c3456;
-  --field-1-hover: #284670;
+  --blue: #3a5088;
+  --field-1: #15213f;  --field-1-ink: #ffffff;
+  --field-1-step: #1f2d55;
+  --field-1-hover: #2c3d6e;
   --paper: #ffffff;
-  --paper-ink: #10233f;
+  --paper-ink: #15213f;
 
   --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
   --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
@@ -74,8 +74,7 @@ a:not(.btn) { text-underline-offset: 4px; transition: color .15s var(--ease); }
 .hero { position: relative; min-height: 100svh; overflow: hidden; padding: 24px var(--m) 0; display: flex; flex-direction: column; }
 .bar { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
 .wordmark { display: inline-flex; align-items: center; gap: 12px; font-weight: 900; font-size: var(--step-body); text-transform: uppercase; letter-spacing: -0.02em; text-decoration: none; line-height: .95; }
-.wordmark svg { width: 48px; height: 48px; flex: none; color: var(--accent); transition: transform .4s var(--ease); }
-.wordmark:hover svg { transform: rotate(-12deg); }
+.wordmark .logo { width: auto; height: clamp(40px, 3.4vw, 52px); aspect-ratio: 316 / 100; flex: none; }
 .wordmark > span { display: flex; flex-direction: column; }
 .bar-links { display: flex; gap: clamp(16px, 2.4vw, 36px); font-weight: 700; }
 .bar-links a { text-decoration: none; }
@@ -249,13 +248,13 @@ main > section, .foot { padding-left: var(--m); padding-right: var(--m); }
 .deed p + p { margin-top: 12px; }
 .deed .v { font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; background: rgba(43,76,126,.12); padding: 0 3px; transition: background-color .4s; }
 .deed .v.empty { color: var(--muted); font-weight: 400; text-transform: none; background: rgba(43,76,126,.07); }
-.deed .v.flash { background: rgba(179,38,30,.25); }
+.deed .v.flash { background: rgba(163,49,42,.25); }
 .deed-lead { font-size: 1.0625em; line-height: 1.7; }
 .redact { margin-top: 22px; }
 .redact span { display: block; height: .62em; margin: .78em 0; background: #dde2ea; }
 .redact + .redact { margin-top: 26px; }
 .redact-note { margin-top: 22px; font-size: .875em; font-weight: 700; color: var(--muted); }
-.deed-seal { width: 64px; height: 64px; margin: 0 auto 14px; display: block; color: var(--accent); }
+.deed-seal { width: 52px; height: 52px; margin: 0 auto 14px; display: block; color: var(--accent); }
 .deed-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 24px; margin-top: 32px; }
 .deed-sign > div:last-child { grid-column: 1 / -1; }
 .sig-line { display: block; height: 40px; border-bottom: 1.5px solid var(--paper-ink); }
@@ -433,9 +432,35 @@ main > section, .foot { padding-left: var(--m); padding-right: var(--m); }
 @media (min-width: 721px) { .mobile-plans { display: none !important; } }
 
 .foot-legal-left { display: flex; align-items: center; gap: 14px; }
-.foot-legal-left svg { width: 40px; height: 40px; flex: none; color: var(--accent); }
+.foot-legal-left svg { width: 40px; height: 40px; flex: none; }
 
 .delivery[hidden], .delivery-included[hidden] { display: none; }
 .delivery-included { margin-top: 24px; font-weight: 700; }
 
 .ebook-note { margin-top: 28px; padding: 18px 20px; background: var(--field-1-step); font-size: 1rem; max-width: none; }
+
+/* ---------- policy pages ---------- */
+.legal-page .legal-bar { padding: 20px var(--m); }
+.bar-cta { min-height: 44px; padding: 0 18px; font-size: 1rem; }
+.legal-page .bar-links { align-items: center; }
+.legal { max-width: 46rem; margin: 0 auto; padding: clamp(56px, 8vw, 112px) var(--m) clamp(72px, 9vw, 128px); }
+.legal h1 { font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5rem); }
+.legal-lead { margin-top: 28px; font-size: var(--step-lead); line-height: 1.4; }
+.legal-updated { margin-top: 16px; color: var(--muted); font-size: var(--step-small); }
+.legal section { margin-top: 56px; }
+.legal h2 { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.125rem); letter-spacing: -0.035em; line-height: 1; }
+.legal p, .legal li { font-size: var(--step-body); line-height: 1.6; }
+.legal section > * + * { margin-top: 16px; }
+.legal ul { list-style: disc; padding-left: 1.25em; display: grid; gap: 8px; }
+.legal a { color: var(--accent); font-weight: 700; }
+.fill { background: #fbe3c8; padding: 0 4px; font-weight: 700; }
+.legal-foot { background: var(--field-1); color: #fff; padding: 40px var(--m); display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; font-size: var(--step-small); }
+.legal-foot nav { display: flex; gap: 24px; flex-wrap: wrap; }
+.legal-foot a { color: #fff; text-decoration: none; font-weight: 700; }
+.legal-foot a:hover { text-decoration: underline; }
+.legal-foot .foot-legal-left svg { background: #fff; padding: 4px; }
+@media (max-width: 720px) {
+  .legal-page .bar-links a:not(.bar-cta) { display: none; }
+  .legal-page .bar-links a:nth-child(1) { display: none; }
+}
+.legal > section { padding-left: 0; padding-right: 0; }
