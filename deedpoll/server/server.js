@@ -30,10 +30,9 @@ const STRIPE_WEBHOOK_SECRET = process.env.STRIPE_WEBHOOK_SECRET || "";
 const CART_DAYS = 30; // part-finished orders are deleted after this many days
 const ABANDONED_AFTER_MIN = 60; // a cart counts as abandoned after an hour without a payment
 
-const STATUSES = ["awaiting_payment", "paid", "proof_sent", "approved", "printed", "posted", "cancelled", "refunded"];
+const STATUSES = ["awaiting_payment", "paid", "printed", "posted", "cancelled", "refunded"];
 const STATUS_NAME = {
-  awaiting_payment: "Not paid", paid: "To proof", proof_sent: "Waiting on customer", approved: "To print",
-  printed: "To post", posted: "Posted", cancelled: "Cancelled", refunded: "Refunded",
+  awaiting_payment: "Not paid", paid: "To print", printed: "To post", posted: "Posted", cancelled: "Cancelled", refunded: "Refunded",
 };
 
 /* ---------------- small helpers ---------------- */
@@ -240,8 +239,8 @@ const abandonedCutoff = () => new Date(Date.now() - ABANDONED_AFTER_MIN * 60e3).
 
 function summary() {
   const stages = {};
-  for (const s of ["paid", "proof_sent", "approved", "printed"]) {
-    const rows = db.prepare(`SELECT ref, new_name, plan, delivery, created_at, paid_at, updated_at FROM orders WHERE status = ? ORDER BY CASE delivery WHEN 'nextday' THEN 0 ELSE 1 END, COALESCE(paid_at, created_at) LIMIT 4`).all(s);
+  for (const s of ["paid", "printed"]) {
+    const rows = db.prepare(`SELECT ref, new_name, plan, delivery, created_at, paid_at, updated_at FROM orders WHERE status = ? ORDER BY CASE delivery WHEN 'nextday' THEN 0 ELSE 1 END, COALESCE(paid_at, created_at) LIMIT 6`).all(s);
     const c = db.prepare("SELECT COUNT(*) n, SUM(delivery = 'nextday') nd FROM orders WHERE status = ?").get(s);
     stages[s] = { name: STATUS_NAME[s], count: c.n, nextday: c.nd || 0, orders: rows };
   }
@@ -265,7 +264,7 @@ function summary() {
   return { stages, days: days.map((d) => ({ date: d, ...byDay[d] })), abandoned, abandonedCount: ab.n, abandonedValue: ab.v || 0, abandonedOpen: ab.open || 0, stripe: !!STRIPE_KEY };
 }
 
-const TABS = { all: null, paid: ["paid"], proof_sent: ["proof_sent"], approved: ["approved"], printed: ["printed"], posted: ["posted"], awaiting_payment: ["awaiting_payment"], closed: ["cancelled", "refunded"] };
+const TABS = { all: null, paid: ["paid"], printed: ["printed"], posted: ["posted"], awaiting_payment: ["awaiting_payment"], closed: ["cancelled", "refunded"] };
 function listOrders(q) {
   const tab = TABS[q.get("tab")] !== undefined ? q.get("tab") : "all";
   const search = rules.clean(q.get("q"), 80);

@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS orders (
   ref TEXT UNIQUE,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL,
-  status TEXT NOT NULL,            -- awaiting_payment, paid, proof_sent, approved, printed, posted, cancelled, refunded
+  status TEXT NOT NULL,            -- awaiting_payment, paid (to print), printed (to post), posted, cancelled, refunded
   source TEXT NOT NULL DEFAULT 'web',  -- web or manual
   who TEXT NOT NULL DEFAULT 'self',    -- self or child
   parent_name TEXT NOT NULL DEFAULT '',
@@ -72,6 +72,9 @@ CREATE TABLE IF NOT EXISTS sessions (
 );
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 `);
+
+// There is no customer approval step: orders from older versions that were waiting on a proof go back to "To print".
+db.exec("UPDATE orders SET status = 'paid' WHERE status IN ('proof_sent', 'approved')");
 
 const now = () => new Date().toISOString();
 const refFor = (id) => `SDP-${10000 + id}`;

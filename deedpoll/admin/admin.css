@@ -120,7 +120,7 @@ svg path, svg circle { vector-effect: non-scaling-stroke; }
 .grid-2 { display: grid; grid-template-columns: 2fr 1fr; gap: var(--gap); margin-top: var(--gap); }
 
 /* ---------- the production line (signature element) ---------- */
-.line { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.line { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .stage { padding: 16px var(--card-pad) 14px; min-width: 0; display: flex; flex-direction: column; }
 .stage + .stage { border-left: 1px solid var(--border); }
 .stage-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
@@ -213,7 +213,7 @@ svg path, svg circle { vector-effect: non-scaling-stroke; }
 .obj-meta { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
 .obj .actions { align-self: center; }
 
-.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 16px 0 0; padding: 0; list-style: none; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 16px 0 0; padding: 0; list-style: none; }
 .steps li { padding: 10px 12px 0 0; border-top: 2px solid var(--border); font-size: 13px; color: var(--muted); }
 .steps li.done { border-top-color: var(--text); color: var(--text); }
 .steps li.now { border-top-color: var(--chart-1); color: var(--text); font-weight: 600; }
@@ -315,9 +315,6 @@ legend { padding: 0; margin-bottom: 10px; font-size: var(--fs-section); font-wei
   .search { width: 44%; max-width: 360px; }
   .sheet { grid-column: 1; margin: 0; border-radius: 0; border-width: 1px 0 0; }
   .grid-2 { grid-template-columns: 1fr; }
-  .line { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stage:nth-child(3) { border-left: 0; }
-  .stage:nth-child(n + 3) { border-top: 1px solid var(--border); }
   .new-layout { grid-template-columns: 1fr; }
   .preview-wrap { position: static; }
 }
@@ -344,7 +341,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: var(--fs-section); font-wei
   .table td.act-cell { grid-column: 1 / -1; }
   .obj { flex-wrap: wrap; }
   .obj .actions { width: 100%; }
-  .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); font-size: 12px; }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: 12px; }
   .steps li { font-size: 12px; padding-right: 4px; }
   .grid-6 { grid-template-columns: 1fr; }
   .span-2, .span-3, .span-4, .span-6 { grid-column: auto; }

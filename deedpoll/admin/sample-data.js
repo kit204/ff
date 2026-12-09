@@ -47,20 +47,17 @@
       let status;
       if (age > 3.2) status = rnd() < 0.03 ? "refunded" : rnd() < 0.03 ? "cancelled" : "posted";
       else if (age > 2.2) status = rnd() < 0.5 ? "posted" : "printed";
-      else if (age > 1.3) status = pick(["approved", "printed", "proof_sent"]);
-      else if (age > 0.4) status = pick(["proof_sent", "proof_sent", "approved"]);
+      else if (age > 0.8) status = pick(["printed", "printed", "paid"]);
       else status = "paid";
       const paid = new Date(t + 2 * 60e3).toISOString();
       const o = { ...p, created_at: new Date(t).toISOString(), status, source: rnd() < 0.06 ? "manual" : "web", plan, delivery, total_pence: total(plan, delivery), paid_at: paid, events: [] };
       o.events.push({ at: o.created_at, text: o.source === "manual" ? "Made in the admin" : "Order placed on the website" });
       o.events.push({ at: paid, text: `Paid £${(o.total_pence / 100).toFixed(2)} by card (Stripe)` });
       const step = (h, text) => { const at = new Date(t + h * H); if (at.getTime() < nowMs) o.events.push({ at: at.toISOString(), text }); };
-      if (["proof_sent", "approved", "printed", "posted", "refunded", "cancelled"].includes(status)) step(3, "To proof → Waiting on customer");
-      if (["approved", "printed", "posted", "refunded"].includes(status)) step(20, "Waiting on customer → To print");
-      if (["printed", "posted", "refunded"].includes(status)) step(26, "To print → To post");
+      if (["printed", "posted", "refunded"].includes(status)) step(20, "To print → To post");
       if (["posted", "refunded"].includes(status)) { step(30, "To post → Posted"); o.posted_at = new Date(t + 30 * H).toISOString(); if (delivery === "nextday") o.tracking = `TT${Math.floor(1e8 + rnd() * 9e8)}GB`; }
       if (status === "refunded") step(30 + 24 * 6, "Posted → Refunded");
-      if (status === "cancelled") step(5, "Waiting on customer → Cancelled");
+      if (status === "cancelled") step(5, "To print → Cancelled");
       o.updated_at = o.events[o.events.length - 1].at;
       orders.push(o);
     }

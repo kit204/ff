@@ -2,9 +2,9 @@
 // held in the browser. It answers the same requests as the server; nothing is saved.
 (function (root) {
   "use strict";
-  const STATUS_NAME = { awaiting_payment: "Not paid", paid: "To proof", proof_sent: "Waiting on customer", approved: "To print", printed: "To post", posted: "Posted", cancelled: "Cancelled", refunded: "Refunded" };
+  const STATUS_NAME = { awaiting_payment: "Not paid", paid: "To print", printed: "To post", posted: "Posted", cancelled: "Cancelled", refunded: "Refunded" };
   const PLANS = { essential: { name: "Essential", originals: 1, pence: 1500 }, complete: { name: "Complete", originals: 5, pence: 3900 }, premium: { name: "Premium", originals: 10, pence: 5900 } };
-  const TABS = { all: null, paid: ["paid"], proof_sent: ["proof_sent"], approved: ["approved"], printed: ["printed"], posted: ["posted"], awaiting_payment: ["awaiting_payment"], closed: ["cancelled", "refunded"] };
+  const TABS = { all: null, paid: ["paid"], printed: ["printed"], posted: ["posted"], awaiting_payment: ["awaiting_payment"], closed: ["cancelled", "refunded"] };
   const now = () => new Date().toISOString();
   const money = (p) => `£${(p / 100).toFixed(2)}`;
   const total = (plan, delivery) => PLANS[plan].pence + (plan === "premium" ? 0 : delivery === "nextday" ? 1000 : 299);
@@ -18,10 +18,10 @@
 
   function summary() {
     const stages = {};
-    for (const s of ["paid", "proof_sent", "approved", "printed"]) {
+    for (const s of ["paid", "printed"]) {
       const rows = data.orders.filter((o) => o.status === s)
         .sort((a, b) => (a.delivery === "nextday") === (b.delivery === "nextday") ? (a.paid_at < b.paid_at ? -1 : 1) : a.delivery === "nextday" ? -1 : 1);
-      stages[s] = { name: STATUS_NAME[s], count: rows.length, nextday: rows.filter((o) => o.delivery === "nextday").length, orders: rows.slice(0, 4) };
+      stages[s] = { name: STATUS_NAME[s], count: rows.length, nextday: rows.filter((o) => o.delivery === "nextday").length, orders: rows.slice(0, 6) };
     }
     const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" });
     const days = []; for (let i = 29; i >= 0; i--) days.push(fmt.format(new Date(Date.now() - i * 864e5)));

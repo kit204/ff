@@ -11,14 +11,13 @@ npm run seed           # optional: fill an empty database with sample orders to 
 ```
 
 ## The admin (`/admin`)
-- **Today**: every paid order by stage (to proof, waiting on customer, to print, to post), next-day orders
-  flagged first, the last 30 days of orders, takings and unfinished orders, and the latest unfinished orders.
+- **Today**: every paid order by stage (to print, to post), next-day orders flagged first, the last 30 days
+  of orders, takings and abandoned carts, and the latest abandoned carts.
 - **Orders**: search by name, order number, email or postcode, with a tab for each stage.
 - **An order**: move it to the next stage, edit names or address, add a Royal Mail tracking number and notes,
   see its history, and open the deed poll.
-- **Deed poll**: the full legal wording on an A4 page, ready to print (or with a PROOF mark, to save as a
-  PDF and email to the customer). There is wording for adults and for a parent on behalf of a child under 16.
-- **Not finished**: people who gave their email on the order form but didn't pay, with a ready-written
+- **Deed poll**: the full legal wording on an A4 page, ready to print (or with a PROOF mark, for checking). There is wording for adults and for a parent on behalf of a child under 16.
+- **Abandoned carts**: people who gave their email on the order form but didn't pay, with a ready-written
   email and a "mark emailed" button. They are deleted automatically after 30 days.
 - **New deed poll**: make an order taken by phone or email, with a live preview of the deed.
 
@@ -60,8 +59,8 @@ or Fly.io with a volume. Run it behind HTTPS and set `COOKIE_SECURE=1`, `SITE_UR
 
 ## Before launch
 1. **Payment.** Add your Stripe keys (above). Emails to customers (order confirmation, proof, e-book) aren't
-   sent automatically yet: Stripe can send receipts, and the admin opens ready-written emails for proofs and
-   unfinished orders in your email app.
+   sent automatically yet: Stripe can send receipts, and the admin opens a ready-written email for abandoned
+   carts in your email app.
 2. **Contact details.** The email address in the footer is a placeholder. There is no phone number on the site.
 3. **Service promises to confirm:** prices (£15 / £39 / £59, postage £2.99 2nd class or £10 next day, Premium includes next day), same-day dispatch
    before 3pm, 120gsm paper, 40+ letters, reprint terms, the support hours, and "accepted where it was sent".

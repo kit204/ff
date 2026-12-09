@@ -7,16 +7,14 @@
   const view = $("#view");
 
   const PLANS = { essential: { name: "Essential", originals: 1, pence: 1500 }, complete: { name: "Complete", originals: 5, pence: 3900 }, premium: { name: "Premium", originals: 10, pence: 5900 } };
-  const FLOW = ["paid", "proof_sent", "approved", "printed", "posted"];
-  const STATUS = { awaiting_payment: "Not paid", paid: "To proof", proof_sent: "Waiting on customer", approved: "To print", printed: "To post", posted: "Posted", cancelled: "Cancelled", refunded: "Refunded" };
+  const FLOW = ["paid", "printed", "posted"];
+  const STATUS = { awaiting_payment: "Not paid", paid: "To print", printed: "To post", posted: "Posted", cancelled: "Cancelled", refunded: "Refunded" };
   const NEXT = {
     awaiting_payment: { to: "paid", label: "Mark as paid", say: "Payment hasn't come through. Mark it paid once you've taken payment another way." },
-    paid: { to: "proof_sent", label: "Proof sent", say: "Print a proof, save it as a PDF and email it to the customer." },
-    proof_sent: { to: "approved", label: "Customer approved", say: "Waiting for the customer to say the proof is right." },
-    approved: { to: "printed", label: "Printed", say: "Print the originals on deed paper." },
+    paid: { to: "printed", label: "Printed", say: "Print the originals on deed paper." },
     printed: { to: "posted", label: "Posted", say: "Post the originals." },
   };
-  const TAB_LIST = [["all", "All"], ["paid", "To proof"], ["proof_sent", "Waiting on customer"], ["approved", "To print"], ["printed", "To post"], ["posted", "Posted"], ["awaiting_payment", "Not paid"], ["closed", "Cancelled and refunded"]];
+  const TAB_LIST = [["all", "All"], ["paid", "To print"], ["printed", "To post"], ["posted", "Posted"], ["awaiting_payment", "Not paid"], ["closed", "Cancelled and refunded"]];
 
   /* ---------------- formatting ---------------- */
   const money = (p) => `£${(p / 100).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -116,7 +114,7 @@
     setNav("today", "Today");
     loading("Today");
     const s = await api("GET", "/admin/api/summary");
-    const st = s.stages, keys = ["paid", "proof_sent", "approved", "printed"];
+    const st = s.stages, keys = ["paid", "printed"];
     const inLine = keys.reduce((n, k) => n + st[k].count, 0);
     const nextday = keys.reduce((n, k) => n + st[k].nextday, 0);
     const parts = keys.filter((k) => st[k].count).map((k) => `${st[k].count} ${STATUS[k].toLowerCase()}`);
@@ -130,7 +128,7 @@
     const kpis = [
       { key: "orders", label: "Orders, last 30 days", value: int(sum("orders", 0, 30)), fmt: (v) => int(v), money: false },
       { key: "takings", label: "Takings, last 30 days", value: moneyWhole(sum("takings", 0, 30)), fmt: (v) => moneyWhole(v), money: true },
-      { key: "abandoned", label: "Not finished, last 30 days", value: int(sum("abandoned", 0, 30)), fmt: (v) => int(v), money: false },
+      { key: "abandoned", label: "Abandoned carts, last 30 days", value: int(sum("abandoned", 0, 30)), fmt: (v) => int(v), money: false },
     ];
     const cmpRows = kpis.map((k) => {
       const a = sum(k.key, 23, 30), b = sum(k.key, 16, 23), d = a - b;
@@ -155,7 +153,7 @@
           <table class="compare"><thead><tr><th>Week on week</th><th>Last 7 days</th><th>7 days before</th><th>Change</th></tr></thead><tbody>${cmpRows}</tbody></table>
         </section>
         <section class="card" aria-labelledby="ab-h">
-          <div class="card-head"><h2 id="ab-h">Not finished</h2><a href="#/abandoned">View all ${int(s.abandonedCount)}</a></div>
+          <div class="card-head"><h2 id="ab-h">Abandoned carts</h2><a href="#/abandoned">View all ${int(s.abandonedCount)}</a></div>
           <div class="card-body">
             <p class="mini-summary">${s.abandonedOpen ? `${int(s.abandonedOpen)} not contacted yet. ` : ""}${moneyWhole(s.abandonedValue)} of orders left before paying, kept for 30 days.</p>
             ${s.abandoned.length ? `<ul class="mini-list">${s.abandoned.map((c) => `<li>
@@ -185,10 +183,10 @@
     const shown = stg.orders.map((o) => `<li><a href="#/orders/${esc(o.ref)}"><span class="o-name"><span>${esc(o.new_name)}</span>${o.delivery === "nextday" ? `<span class="pill pill-urgent">Next day</span>` : ""}</span><span class="o-meta">${esc(o.ref)} · ${esc(PLANS[o.plan]?.name)} · ${key === "paid" ? `paid ${ago(o.paid_at || o.created_at)} ago` : `waiting ${ago(o.updated_at)}`}</span></a></li>`).join("");
     const subline = stg.nextday ? `<span class="urgent">${stg.nextday} next day</span>` : stg.count ? "None next day" : "";
     return `<div class="stage">
-      <div class="stage-head"><p class="stage-name">${esc(stg.name)}</p><span class="stage-step">Step ${i + 1} of 4</span></div>
+      <div class="stage-head"><p class="stage-name">${esc(stg.name)}</p><span class="stage-step">Step ${i + 1} of 2</span></div>
       <p class="stage-count num${stg.count ? "" : " zero"}">${int(stg.count)}</p>
       <p class="stage-sub">${subline}</p>
-      ${stg.count ? `<ol>${shown}</ol>` : `<p class="stage-empty">Nothing ${key === "paid" ? "to proof" : key === "proof_sent" ? "waiting" : key === "approved" ? "to print" : "to post"}.</p>`}
+      ${stg.count ? `<ol>${shown}</ol>` : `<p class="stage-empty">Nothing ${key === "paid" ? "to print" : "to post"}.</p>`}
       ${stg.count > stg.orders.length ? `<a class="stage-more" href="#/orders?tab=${key}">View all ${int(stg.count)}</a>` : ""}
     </div>`;
   }
@@ -248,7 +246,6 @@
     const idx = FLOW.indexOf(o.status);
     const nxt = NEXT[o.status];
     const address = [o.addr1, o.town, o.postcode].filter(Boolean).join(", ");
-    const mailProof = `mailto:${encodeURIComponent(o.email)}?subject=${encodeURIComponent(`Your deed poll proof, order ${o.ref}`)}&body=${encodeURIComponent(`Hello ${first(o.who === "child" ? o.parent_name : o.new_name)},\n\nThank you for your order. Your deed poll proof is attached. Please check every name and your address carefully, then reply to say it's right, or tell us what to change. We'll print and post it as soon as you approve it.\n\nSimply Deed Poll`)}`;
     view.innerHTML = `
       <a class="crumb" href="#/orders">Orders</a>
       <section class="card obj">
@@ -267,7 +264,7 @@
       <div class="next">
         <p>${o.status === "posted" ? `Posted ${esc(when(o.posted_at))}${o.tracking ? `, tracking ${esc(o.tracking)}` : ""}.` : o.status === "cancelled" || o.status === "refunded" ? `This order is ${STATUS[o.status].toLowerCase()}.` : esc(nxt.say)}${flash ? ` <span class="saved">${esc(flash)}</span>` : ""}</p>
         <div class="actions">
-          ${o.status === "paid" ? `<a class="btn" href="${mailProof}">Email the proof</a>` : ""}
+          
           ${nxt ? `<button class="btn btn-primary" type="button" data-status="${nxt.to}">${esc(nxt.label)}</button>` : ""}
           <label class="sr" for="statusSel">Change stage</label>
           <select id="statusSel" class="btn">${Object.entries(STATUS).map(([k, l]) => `<option value="${k}"${k === o.status ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>
@@ -443,7 +440,7 @@
       <a class="crumb" href="#/orders/${esc(o.ref)}">${esc(o.ref)}, ${esc(o.new_name)}</a>
       <div class="deed-tools">
         <div><h1 style="margin:0;font-size:var(--fs-title)">${proof ? "Proof" : "Deed poll"}</h1>
-        <p>${proof ? "Marked PROOF. Choose Print, then Save as PDF, and attach it to the proof email." : `Print ${n} cop${n > 1 ? "ies" : "y"} on deed paper for the ${esc(PLANS[o.plan]?.name)} package. Each copy is an original once it's signed.`}</p></div>
+        <p>${proof ? "Marked PROOF, for checking. Choose Print, then Save as PDF to keep a copy." : `Print ${n} cop${n > 1 ? "ies" : "y"} on deed paper for the ${esc(PLANS[o.plan]?.name)} package. Each copy is an original once it's signed.`}</p></div>
         <div class="actions">
           <a class="btn" href="#/deed/${esc(o.ref)}${proof ? "" : "?proof=1"}">${proof ? "Without PROOF" : "As a proof"}</a>
           <button class="btn btn-primary" type="button" id="printBtn">${proof ? "Print or save as PDF" : "Print"}</button>
@@ -458,16 +455,16 @@
     });
   }
 
-  /* ---------------- Not finished ---------------- */
+  /* ---------------- Abandoned carts ---------------- */
   async function abandonedView() {
-    setNav("abandoned", "Not finished");
-    loading("Not finished");
+    setNav("abandoned", "Abandoned carts");
+    loading("Abandoned carts");
     const { carts } = await api("GET", "/admin/api/carts");
     const open = carts.filter((c) => !c.contacted_at).length;
     navCount(open);
     const value = carts.reduce((n, c) => n + c.total_pence, 0);
     view.innerHTML = `
-      <div class="title-row"><div><h1>Not finished</h1>
+      <div class="title-row"><div><h1>Abandoned carts</h1>
         <p class="lead">${carts.length ? `${int(carts.length)} people gave their email but didn't pay, worth ${money(value)}. ${int(open)} haven't been contacted.` : "Nobody has left an order unfinished."} <span class="muted">Each is kept for 30 days, then deleted.</span></p></div></div>
       ${carts.length ? `<table class="table">
         <thead><tr><th>Name</th><th class="col-pack">Left at</th><th class="col-money num">Value</th><th class="col-status">Followed up</th><th class="col-act"><span class="sr">Actions</span></th></tr></thead>
