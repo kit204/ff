@@ -18,7 +18,7 @@ npx serve deedpoll    # or: python3 -m http.server -d deedpoll
    shows an order summary and takes no money. The total is sent as `totalPence`; **recalculate it on the
    server** from `plan` and the extras, and don't trust the browser's figure.
 2. **Contact details.** The email address and the `020 0000 0000` phone number in the footer are placeholders.
-3. **Service promises to confirm:** prices (£24 / £39 / £59, extras £3, £9.95, £19, £6), same-day posting
+3. **Service promises to confirm:** prices (£15 / £39 / £59, extras £3, £9.95, £19, £6), same-day posting
    before 3pm, 120gsm paper, 40+ letters, reprint terms, the support hours, and "accepted where it was sent".
 4. **Terms and Privacy** links point nowhere yet.
 5. **Photography.** The page has no photographs yet. Good candidates are a real deed poll on a desk being

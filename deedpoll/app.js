@@ -9,7 +9,7 @@
   const CHECKOUT_URL = window.DPB_CHECKOUT_URL || "";
 
   const PLANS = {
-    essential: { name: "Essential", price: 24, originals: 1 },
+    essential: { name: "Essential", price: 15, originals: 1 },
     complete:  { name: "Complete",  price: 39, originals: 5 },
     premium:   { name: "Premium",   price: 59, originals: 10 },
   };
