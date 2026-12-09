@@ -7,7 +7,7 @@
 | GOOG_Search_NonBrand_DeedPoll | £20 (placeholder) | 4 ad groups, 4 ads, 23 keywords, 20 negative keywords |
 | GOOG_Search_Brand_DeedPollBureau | £5 (placeholder) | 1 ad group, 1 ad, 3 brand keywords |
 
-Both campaigns are set to: Google Search only (no search partners or Display Network); English; England, Wales and Northern Ireland only (your deed poll doesn't cover Scotland); Manual CPC at £2.00 per click for generic searches and £1.00 for brand searches.
+Both campaigns are set to: Google Search only (no search partners or Display Network); English; England, Wales and Northern Ireland only (your deed poll doesn't cover Scotland); Manual CPC with a maximum of £1.00 per click in every ad group. With Manual CPC, Google never charges more than this per click.
 
 ## Import steps
 
@@ -61,5 +61,5 @@ Change these URLs to your real page addresses. If Google rejects sitelinks that 
 
 - Check **search terms** every week. Add irrelevant searches as negative keywords.
 - Leave bids and budgets alone for the first 1–2 weeks. Change them by about 20% at a time.
-- After about 15–30 sales a month, switch bidding from Manual CPC to Maximise conversions, and later to Target CPA.
+- After about 15–30 sales a month, you can switch to Maximise conversions or Target CPA. Those strategies can pay more than £1 for some clicks; if you want to keep a hard £1 cap, stay on Manual CPC.
 - Report brand and generic searches separately. Brand sales are cheap because those people already know you.
