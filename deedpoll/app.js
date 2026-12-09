@@ -34,13 +34,32 @@
   /* ---------------- hero: the giant word is the new name ---------------- */
   let swapTimer;
   function setHeroWord(v) {
-    const text = clean(v) || "New name";
-    if (heroWord.textContent === text) return;
+    const text = clean(v) || "Your new name";
+    if (heroWord.textContent === text) return fitHeroWord();
     heroWord.parentElement.classList.add("swap");
     clearTimeout(swapTimer);
     swapTimer = setTimeout(() => heroWord.parentElement.classList.remove("swap"), 120);
     heroWord.textContent = text;
+    fitHeroWord();
   }
+  // Shrink the giant name so the whole of it always fits on screen
+  function fitHeroWord() {
+    const box = heroWord.parentElement;
+    box.style.fontSize = "";
+    let size = parseFloat(getComputedStyle(box).fontSize);
+    // shrink until no word overflows and the name takes at most two lines
+    for (let i = 0; i < 40; i++) {
+      const tooWide = box.scrollWidth > box.clientWidth + 1;
+      const tooTall = heroWord.getClientRects().length > 2;
+      if (!tooWide && !tooTall) break;
+      size *= 0.93;
+      if (size < 28) { size = 28; box.style.fontSize = size + "px"; break; }
+      box.style.fontSize = size + "px";
+    }
+  }
+  addEventListener("resize", fitHeroWord);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroWord);
+  fitHeroWord();
   heroName.addEventListener("input", () => {
     setHeroWord(heroName.value);
     newName.value = heroName.value;
