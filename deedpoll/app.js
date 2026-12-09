@@ -99,22 +99,17 @@
     const O = v(o, "your current name", "old");
     const A = v(addr, "your address", "addr");
 
+    // The preview shows the names, address and layout only; the legal wording stays redacted.
+    const bars = (ws) => `<div class="redact" aria-hidden="true">${ws.map((w) => `<span style="width:${w}%"></span>`).join("")}</div>`;
     let html;
     if (isChild()) {
       const P = v(parent, "your name", "parent");
-      html = `
-        <p>By this deed of change of name made by me, ${P} of ${A}, as parent with parental responsibility, on behalf of my child ${N}${british ? ", a British citizen," : ""} formerly known as ${O}.</p>
-        <p>I absolutely and entirely renounce, relinquish and abandon on my child's behalf the use of the former name ${O} and assume, adopt and determine to take and use from the date hereof the name ${N} in substitution for the former name.</p>
-        <p>I authorise and require all persons at all times to designate, describe and address my child by the adopted name ${N}.</p>
-        <p>Signed as a deed this ____ day of ______________ 20___.</p>`;
+      html = `<p class="deed-lead">Made by ${P} of ${A}, on behalf of my child ${N}${british ? ", a British citizen," : ""} formerly known as ${O}.</p>`;
     } else {
-      html = `
-        <p>By this deed of change of name made by myself the undersigned ${N} of ${A}${british ? ", a British citizen," : ""} formerly known as ${O}, I hereby declare as follows:</p>
-        <p>I absolutely and entirely renounce, relinquish and abandon the use of my said former name ${O} and assume, adopt and determine to take and use from the date hereof the name ${N} in substitution for my former name.</p>
-        <p>I shall at all times hereafter in all records, deeds, documents and other writings, and in all actions, proceedings, dealings and transactions, use and subscribe the said name ${N} as my name.</p>
-        <p>I authorise and require all persons at all times to designate, describe and address me by the adopted name ${N}.</p>
-        <p>Signed as a deed this ____ day of ______________ 20___.</p>`;
+      html = `<p class="deed-lead">I, ${N}, of ${A}${british ? ", a British citizen," : ""} formerly known as ${O}.</p>`;
     }
+    html += bars([97, 92, 99, 64]) + bars([95, 100, 88, 97, 41]) + bars([93, 72]) +
+      `<p class="redact-note">The full legal wording, as HM Passport Office and DVLA expect it, is printed on your deed.</p>`;
     deedBody.innerHTML = html;
     $$('.deed-sign [data-f="new"]').forEach((b) => (b.textContent = n));
     $$('.deed-sign [data-f="old"]').forEach((b) => (b.textContent = o));
@@ -308,7 +303,7 @@
       div.innerHTML =
         `<h3 class="mplan-head"><span>${$(".plan-name", h).textContent}</span><span>${$(".plan-price", h).textContent}</span></h3>` +
         (rec ? `<span class="mplan-tag">Chosen by most people</span>` : "") +
-        `<dl>${dl}</dl><a class="btn btn-ink" href="#order" data-choose="${btn.dataset.choose}">${btn.textContent}</a>`;
+        `<dl>${dl}</dl><a class="btn ${rec ? "btn-accent" : "btn-ink"}" href="#order" data-choose="${btn.dataset.choose}">${btn.textContent}</a>`;
       wrap.appendChild(div);
     });
     table.after(wrap);

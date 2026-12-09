@@ -7,15 +7,23 @@
   <meta name="description" content="Change your name by deed poll in three short steps. Checked by a person, printed on deed paper and posted to you. Accepted by HM Passport Office, DVLA, HMRC and banks. 10,000+ deed polls since 2016.">
   <link rel="preload" href="fonts/chivo-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/chivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="seal" viewBox="0 0 120 120">
+    <polygon points="60.00,10.00 65.15,14.29 71.13,11.25 75.19,16.58 81.69,14.95 84.47,21.05 91.17,20.91 92.53,27.47 99.09,28.83 98.95,35.53 105.05,38.31 103.42,44.81 108.75,48.87 105.71,54.85 110.00,60.00 105.71,65.15 108.75,71.13 103.42,75.19 105.05,81.69 98.95,84.47 99.09,91.17 92.53,92.53 91.17,99.09 84.47,98.95 81.69,105.05 75.19,103.42 71.13,108.75 65.15,105.71 60.00,110.00 54.85,105.71 48.87,108.75 44.81,103.42 38.31,105.05 35.53,98.95 28.83,99.09 27.47,92.53 20.91,91.17 21.05,84.47 14.95,81.69 16.58,75.19 11.25,71.13 14.29,65.15 10.00,60.00 14.29,54.85 11.25,48.87 16.58,44.81 14.95,38.31 21.05,35.53 20.91,28.83 27.47,27.47 28.83,20.91 35.53,21.05 38.31,14.95 44.81,16.58 48.87,11.25 54.85,14.29" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="60" cy="60" r="37" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <text x="60" y="71" text-anchor="middle" fill="#fff" font-family="Chivo, 'Arial Black', Arial, sans-serif" font-weight="900" font-size="31" letter-spacing="-1.5">DPB</text>
+  </symbol>
+</svg>
 <a class="skip" href="#order">Skip to the order form</a>
 
 <!-- ============ HERO ============ -->
 <header class="hero" id="top">
   <div class="bar">
-    <a class="wordmark" href="#top">Deed Poll Bureau</a>
+    <a class="wordmark" href="#top" aria-label="Deed Poll Bureau, home"><svg aria-hidden="true"><use href="#seal"/></svg><span><span>Deed Poll</span><span>Bureau</span></span></a>
     <nav class="bar-links" aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#pricing">Prices</a>
@@ -113,7 +121,7 @@
       <tr class="plans-cta">
         <td><p class="plans-note">Prices include printing, the envelope and UK postage. Children's deed polls cost the same.</p></td>
         <td><a class="btn btn-line" href="#order" data-choose="essential">Choose Essential</a></td>
-        <td class="rec"><a class="btn btn-ink" href="#order" data-choose="complete">Choose Complete</a></td>
+        <td class="rec"><a class="btn btn-accent" href="#order" data-choose="complete">Choose Complete</a></td>
         <td><a class="btn btn-line" href="#order" data-choose="premium">Choose Premium</a></td>
       </tr>
     </tbody>
@@ -255,6 +263,7 @@
     <!-- live deed -->
     <figure class="deed-wrap">
       <div class="deed" data-ui aria-live="polite" aria-label="Preview of your deed poll">
+        <svg class="deed-seal" aria-hidden="true"><use href="#seal"/></svg>
         <p class="deed-title">Deed of change of name</p>
         <p class="deed-sub">Deed poll</p>
         <div id="deedBody"></div>
@@ -264,7 +273,7 @@
           <div><span class="sig-line"></span><span class="sig-cap">Witness: signature, full name and address</span></div>
         </div>
       </div>
-      <figcaption>Your deed poll, as it will be printed. It updates as you type.</figcaption>
+      <figcaption>A preview of your deed poll. Your names and address update as you type.</figcaption>
     </figure>
   </div>
 </section>
@@ -377,7 +386,7 @@
     </div>
   </div>
   <div class="foot-legal">
-    <p>Deed Poll Bureau, making deed polls since 2016. We prepare documents; we aren't a law firm and don't give legal advice.</p>
+    <p class="foot-legal-left"><svg aria-hidden="true"><use href="#seal"/></svg><span>Deed Poll Bureau, making deed polls since 2016. We prepare documents; we aren't a law firm and don't give legal advice.</span></p>
     <a href="#top">Back to top</a>
   </div>
 </footer>
