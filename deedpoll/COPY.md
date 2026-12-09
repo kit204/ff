@@ -20,7 +20,7 @@ How it works · Prices · Questions
 
 **Headline:** Change your name by deed poll
 
-**Subheadline:** Type your new name, we check every word, and a printed deed poll is in the post the next working day. Accepted by HM Passport Office, DVLA and your bank.
+**Subheadline:** Type your new name, we check every word, and a printed deed poll is in the post the next working day. Accepted by HM Passport Office, DVLA and your bank, or your money back.
 
 **Field label:** Your new full name
 
@@ -28,13 +28,13 @@ How it works · Prices · Questions
 
 **Button:** Start my deed poll
 
-**Trust line:** 10,000+ deed polls since 2016 · from £15 · free e-book on who to tell · no solicitor needed
+**Trust line:** 10,000+ deed polls since 2016 · accepted or your money back · from £15 · free e-book on who to tell
 
 ### Where it's accepted
 
 **Heading:** Accepted where it counts
 
-**Intro:** A deed poll is the legal record of your change of name in England, Wales and Northern Ireland. These are the places most people update first, and what each one will ask you for. Every order comes with our free e-book covering each of them step by step.
+**Intro:** A deed poll is the legal record of your change of name in England, Wales and Northern Ireland. These are the places most people update first, and what each one will ask you for. Every order comes with our free e-book covering each of them step by step. If any of them refuses your deed poll, we refund you in full.
 
 | Where | Organisation | What it updates | What to send |
 |---|---|---|---|
@@ -74,6 +74,7 @@ Send your originals to the passport office, DVLA and your bank. Our free e-book,
 | Checked by a person before printing | Yes | Yes | Yes, and we call if anything's unclear |
 | Sent out | Next working day | Same day, if ordered before 3pm | Same day, if ordered before 3pm |
 | Delivery | 2nd class £2.99, or next day £10 | 2nd class £2.99, or next day £10 | Next day, included |
+| Guaranteed accepted, or your money back | Yes | Yes | Yes |
 | Free e-book: who to contact and how | Included | Included | Included |
 | Letters to tell 40+ organisations | Not included | Included, ready to fill in | Included, filled in for you |
 | Reprints if you lose one | £3 each | One free, within a year | Unlimited, within a year |
@@ -116,7 +117,7 @@ Send your originals to the passport office, DVLA and your bank. Our free e-book,
 - E-book note: Every package comes with our free e-book: which organisations to contact about your new name, what each one needs, and how to do it. We email it to you as soon as you order.
 - Total
 - Button: Continue to secure payment, £[total]
-- Small print: You'll see a proof by email before we print. If something's wrong, we fix it free. Our guarantee · Refunds
+- Small print: Guaranteed accepted, or your money back. You'll see a proof by email before we print, and if something's wrong, we fix it free. Our guarantee · Refunds
 
 **Error messages**
 - Please enter the full current name, first name and surname.
@@ -136,7 +137,7 @@ Send your originals to the passport office, DVLA and your bank. Our free e-book,
 
 **Heading:** Ten years, 10,000 names
 
-**Body:** Since 2016 we've made more than 10,000 deed polls. A person reads each one before it's printed, so the spelling on your deed matches the name you'll live with.
+**Body:** Since 2016 we've made more than 10,000 deed polls. A person reads each one before it's printed, and every one is guaranteed to be accepted, or you get your money back.
 
 **Button:** Start yours
 
@@ -170,6 +171,9 @@ Yes. In England, Wales and Northern Ireland you can change your name by signing 
 **Do I need a solicitor or a court?**
 No. An ordinary, unenrolled deed poll is accepted by government offices, banks and employers. Enrolling it at the Royal Courts of Justice is optional, costs more, and publishes your old and new names in The Gazette, a public record anyone can search.
 
+**What if my deed poll is refused?**
+Every deed poll we make is guaranteed to be accepted. If HM Passport Office, DVLA, your bank or any other UK organisation refuses it, send us their reply and we'll refund you in full, or send you corrected originals free if you'd rather. Our guarantee page has the details.
+
 **Who can be my witness?**
 Any adult who isn't a relative and isn't your partner: a friend, a neighbour or a colleague. They sign, print their name and write their address. They don't need to be a professional.
 
@@ -186,7 +190,7 @@ Offices usually want to see an original, not a photocopy, and some keep it for w
 
 **Headline:** Two minutes to a new name
 
-**Body:** Fill it in now. We email you a proof to check before anything is printed.
+**Body:** Fill it in now. We email you a proof to check before anything is printed, and it's guaranteed accepted or your money back.
 
 **Button:** Start my deed poll
 
@@ -199,12 +203,13 @@ Links: Make a deed poll · Prices · How it works · Where it's accepted · Reas
 Legal line: Simply Deed Poll, making deed polls since 2016. We prepare documents; we aren't a law firm and don't give legal advice.
 
 
+
 ---
 
 ## Our guarantee
 
 
-We check every deed poll before it is printed. If something goes wrong because of us, we put it right at no cost to you.
+Every deed poll we make is guaranteed to be accepted, or you get your money back. We also check each one before it is printed and put right anything that goes wrong.
 
 
 Last updated 9 December 2026
@@ -216,13 +221,14 @@ Last updated 9 December 2026
 A person reads every order before it goes to print. We email you a proof of your deed poll, and nothing is printed until the names and address are right. If you spot a mistake on the proof, tell us and we change it free.
 
 
-### Accepted, or we put it right
+### Accepted, or your money back
 
 
-Our deed polls use the wording HM Passport Office and DVLA ask for. If HM Passport Office, DVLA, HMRC, a UK bank or building society, or another UK organisation turns your deed poll down because of our wording or a mistake we made, we will:
+Our deed polls use the wording HM Passport Office and DVLA ask for. If HM Passport Office, DVLA, HMRC, a UK bank or building society, or any other UK organisation refuses to accept your deed poll, we will refund everything you paid, including postage.
 
-- correct it and post you new originals free, including postage, or
-- give you a full refund, if you would rather.
+
+If you would rather keep going, we can correct it and post you new originals free instead.
+
 
 Send us a copy of the letter or email explaining why it was refused, and we will reply within one working day.
 
@@ -269,7 +275,7 @@ You can cancel at any time before your deed poll is printed and we will refund e
 A deed poll is made to your specification, with your names and address on it. Under the Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013, the usual 14-day right to cancel does not apply to goods made to a customer's specification once they have been made. This means we can't offer a refund if you change your mind after printing.
 
 
-If the deed poll is wrong because of a mistake we made, or an organisation refuses it because of our wording, we will reprint it free or refund you in full. Our guarantee has the details.
+Every deed poll is guaranteed to be accepted. If an organisation refuses it, or it is wrong because of a mistake we made, we will refund you in full or reprint it free. Our guarantee has the details.
 
 
 ### Postage
