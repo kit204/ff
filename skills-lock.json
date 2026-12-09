@@ -174,6 +174,13 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
+    "google-ads-api-mcp-setup": {
+      "commit": "9882a4e7a2ca7283e4208465b48f6016e104afe4",
+      "computedHash": "b2a4df7e59d4b075a101b586dd6abf8f5641770267ddf9e2696d4a463a484665",
+      "skillPath": "skills/ads/google-ads-api-mcp-setup/SKILL.md",
+      "source": "google/skills",
+      "sourceType": "github"
+    },
     "image": {
       "commit": "911ac974ec2f6891e99622f6fa4b5233fde86878",
       "computedHash": "97ffb6d97131e3278f7922ec79893e6fb67f2eb4c91fb7e5e77b0140a8373604",
