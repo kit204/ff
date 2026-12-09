@@ -143,7 +143,7 @@
   });
   form.addEventListener("change", (e) => {
     if (e.target.name === "british") renderDeed();
-    if (["plan", "special", "passport", "folder"].includes(e.target.name)) updateTotal();
+    if (["plan", "postage", "passport", "folder"].includes(e.target.name)) updateTotal();
   });
 
   /* ---------------- validation ---------------- */
@@ -225,16 +225,23 @@
     const plan = PLANS[form.plan.value];
     const extras = [];
     if (extraCount) extras.push({ item: `${extraCount} extra original${extraCount > 1 ? "s" : ""}`, price: extraCount * EXTRA_ORIGINAL });
-    if (form.special.checked && form.plan.value !== "premium") extras.push({ item: "Special Delivery", price: 9.95 });
     if (form.passport.checked) extras.push({ item: "Passport application check", price: 19 });
     if (form.folder.checked) extras.push({ item: "Keepsake folder", price: 6 });
+    // Postage: Premium includes next-day delivery; otherwise 2nd class £2.99 or next day £10
+    const premium = form.plan.value === "premium";
+    const postage = premium
+      ? { item: "Next-day delivery (included)", price: 0, method: "nextday" }
+      : form.postage.value === "nextday"
+        ? { item: "Next-day delivery", price: 10, method: "nextday" }
+        : { item: "2nd class post", price: 2.99, method: "second" };
+    extras.unshift({ item: postage.item, price: postage.price });
     const total = plan.price + extras.reduce((s, x) => s + x.price, 0);
-    return { plan, extras, total };
+    return { plan, extras, total, postage };
   }
   function updateTotal() {
-    // Premium already includes Special Delivery
     const premium = form.plan.value === "premium";
-    $('[data-extra="special"]').hidden = premium;
+    $("#deliveryChoice").hidden = premium;
+    $("#deliveryIncluded").hidden = !premium;
     const { total } = order();
     $("#total").textContent = money(total);
     $("#payBtn").textContent = `Continue to secure payment, ${money(total)}`;
@@ -254,7 +261,7 @@
       email: clean($("#email").value),
       plan: form.plan.value,
       extraOriginals: extraCount,
-      specialDelivery: form.special.checked && form.plan.value !== "premium",
+      delivery: o.postage.method,
       passportCheck: form.passport.checked,
       keepsakeFolder: form.folder.checked,
       totalPence: Math.round(o.total * 100),

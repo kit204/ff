@@ -434,3 +434,6 @@ main > section, .foot { padding-left: var(--m); padding-right: var(--m); }
 
 .foot-legal-left { display: flex; align-items: center; gap: 14px; }
 .foot-legal-left svg { width: 40px; height: 40px; flex: none; color: var(--accent); }
+
+.delivery[hidden], .delivery-included[hidden] { display: none; }
+.delivery-included { margin-top: 24px; font-weight: 700; }

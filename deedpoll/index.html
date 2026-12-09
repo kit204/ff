@@ -34,14 +34,14 @@
   <div class="hero-copy">
     <h1><span>Change your name</span> <span>by deed poll</span></h1>
     <div class="hero-row">
-    <p class="hero-sentence">Type your new name, we check every word, and a printed deed poll is on its way to you tomorrow. Accepted by HM Passport Office, DVLA and your bank.</p>
+    <p class="hero-sentence">Type your new name, we check every word, and a printed deed poll is in the post the next working day. Accepted by HM Passport Office, DVLA and your bank.</p>
     <form class="hero-form" id="heroForm" novalidate>
       <label for="heroName">Your new full name</label>
       <div class="hero-form-row">
         <input id="heroName" name="heroName" type="text" autocomplete="name" placeholder="e.g. Alex Jordan Morgan" maxlength="80">
         <button class="btn btn-accent" type="submit">Start my deed poll</button>
       </div>
-      <p class="hero-trust">10,000+ deed polls since 2016 · from £15, posted · no solicitor needed</p>
+      <p class="hero-trust">10,000+ deed polls since 2016 · from £15 · 2nd class post £2.99 · no solicitor needed</p>
     </form>
     </div>
   </div>
@@ -114,12 +114,13 @@
     <tbody>
       <tr><th scope="row">Signed originals, on 120gsm deed paper</th><td>1</td><td class="rec">5</td><td>10</td></tr>
       <tr><th scope="row">Checked by a person before printing</th><td>Yes</td><td class="rec">Yes</td><td>Yes, and we call if anything's unclear</td></tr>
-      <tr><th scope="row">Posted</th><td>Next working day, first class</td><td class="rec">Same day before 3pm, first class</td><td>Same day, Special Delivery by 1pm next day</td></tr>
+      <tr><th scope="row">Sent out</th><td>Next working day</td><td class="rec">Same day, if ordered before 3pm</td><td>Same day, if ordered before 3pm</td></tr>
+      <tr><th scope="row">Delivery</th><td>2nd class £2.99, or next day £10</td><td class="rec">2nd class £2.99, or next day £10</td><td>Next day, included</td></tr>
       <tr><th scope="row">Letters to tell 40+ organisations</th><td>Not included</td><td class="rec">Included, ready to fill in</td><td>Included, filled in for you</td></tr>
       <tr><th scope="row">Reprints if you lose one</th><td>£3 each</td><td class="rec">One free, within a year</td><td>Unlimited, within a year</td></tr>
       <tr><th scope="row">Help</th><td>Email</td><td class="rec">Email and phone</td><td>Priority phone line</td></tr>
       <tr class="plans-cta">
-        <td><p class="plans-note">Prices include printing, the envelope and UK postage. Children's deed polls cost the same.</p></td>
+        <td><p class="plans-note">Prices include printing and the envelope. Postage is £2.99 by 2nd class or £10 next day. Children's deed polls cost the same.</p></td>
         <td><a class="btn btn-line" href="#order" data-choose="essential">Choose Essential</a></td>
         <td class="rec"><a class="btn btn-accent" href="#order" data-choose="complete">Choose Complete</a></td>
         <td><a class="btn btn-line" href="#order" data-choose="premium">Choose Premium</a></td>
@@ -212,10 +213,19 @@
       <fieldset class="step" data-step="package" hidden>
         <legend>Choose a package</legend>
         <div class="pack-list">
-          <label class="pack"><input type="radio" name="plan" value="essential"><span class="pack-name">Essential</span><span class="pack-price">£15</span><span class="pack-desc">1 original, first class, next working day</span></label>
-          <label class="pack"><input type="radio" name="plan" value="complete" checked><span class="pack-name">Complete</span><span class="pack-price">£39</span><span class="pack-desc">5 originals, 40+ notification letters, posted today before 3pm</span></label>
-          <label class="pack"><input type="radio" name="plan" value="premium"><span class="pack-name">Premium</span><span class="pack-price">£59</span><span class="pack-desc">10 originals, letters filled in for you, Special Delivery</span></label>
+          <label class="pack"><input type="radio" name="plan" value="essential"><span class="pack-name">Essential</span><span class="pack-price">£15</span><span class="pack-desc">1 original, sent out the next working day</span></label>
+          <label class="pack"><input type="radio" name="plan" value="complete" checked><span class="pack-name">Complete</span><span class="pack-price">£39</span><span class="pack-desc">5 originals, 40+ notification letters, sent today if ordered before 3pm</span></label>
+          <label class="pack"><input type="radio" name="plan" value="premium"><span class="pack-name">Premium</span><span class="pack-price">£59</span><span class="pack-desc">10 originals, letters filled in for you, next-day delivery included</span></label>
         </div>
+
+        <div class="delivery" id="deliveryChoice">
+          <p class="label extras-title">Delivery</p>
+          <div class="pack-list">
+            <label class="pack"><input type="radio" name="postage" value="second" checked><span class="pack-name">2nd class</span><span class="pack-price">£2.99</span><span class="pack-desc">Usually 2 to 3 working days</span></label>
+            <label class="pack"><input type="radio" name="postage" value="nextday"><span class="pack-name">Next day</span><span class="pack-price">£10</span><span class="pack-desc">Tracked, with you the next working day. Worth it if you're travelling soon.</span></label>
+          </div>
+        </div>
+        <p class="hint delivery-included" id="deliveryIncluded" hidden>Next-day delivery is included with Premium.</p>
 
         <p class="label extras-title">Add to your order</p>
         <div class="extras">
@@ -227,10 +237,6 @@
               <button type="button" class="qty-btn" data-qty="1" aria-label="One more extra original">+</button>
             </div>
           </div>
-          <label class="extra" data-extra="special">
-            <input type="checkbox" name="special" value="9.95">
-            <span><span class="extra-name">Special Delivery, by 1pm next day <b>+£9.95</b></span><span class="extra-desc">Tracked and signed for. Worth it if you're travelling soon.</span></span>
-          </label>
           <label class="extra">
             <input type="checkbox" name="passport" value="19">
             <span><span class="extra-name">Passport application check <b>+£19</b></span><span class="extra-desc">Send us photos of your completed form before you post it. We check it matches your deed so it isn't sent back.</span></span>
@@ -351,7 +357,7 @@
 <section class="cta" aria-labelledby="cta-h">
   <h2 id="cta-h">Your name, tomorrow</h2>
   <div class="cta-foot">
-    <p>Two minutes to fill in. Checked by a person. Posted today if you order before 3pm.</p>
+    <p>Two minutes to fill in. Checked by a person. Order before 3pm with next-day delivery and it's with you tomorrow.</p>
     <a class="btn btn-accent" href="#order">Start my deed poll</a>
   </div>
 </section>
