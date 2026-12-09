@@ -437,3 +437,5 @@ main > section, .foot { padding-left: var(--m); padding-right: var(--m); }
 
 .delivery[hidden], .delivery-included[hidden] { display: none; }
 .delivery-included { margin-top: 24px; font-weight: 700; }
+
+.ebook-note { margin-top: 28px; padding: 18px 20px; background: var(--field-1-step); font-size: 1rem; max-width: none; }

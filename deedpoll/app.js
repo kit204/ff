@@ -224,6 +224,7 @@
         ? { item: "Next-day delivery", price: 10, method: "nextday" }
         : { item: "2nd class post", price: 2.99, method: "second" };
     extras.unshift({ item: postage.item, price: postage.price });
+    extras.push({ item: "Free e-book: who to contact and how", price: 0 });
     const total = plan.price + extras.reduce((s, x) => s + x.price, 0);
     return { plan, extras, total, postage };
   }
@@ -270,7 +271,7 @@
 
     // No payment endpoint configured yet: show the summary.
     const lines = [`${o.plan.name} package, ${o.plan.originals} original${o.plan.originals > 1 ? "s" : ""}: ${money(o.plan.price)}`]
-      .concat(o.extras.map((x) => `${x.item}: ${money(x.price)}`));
+      .concat(o.extras.map((x) => `${x.item}: ${x.price ? money(x.price) : "free"}`));
     $("#doneSummary").innerHTML =
       `<strong>${esc(payload.newName)}</strong>, formerly ${esc(payload.oldName)}.<br>` +
       lines.map(esc).join("<br>") + `<br><strong>Total ${money(o.total)}</strong>`;
