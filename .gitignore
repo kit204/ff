@@ -1,2 +1,5 @@
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
+
+# design-skill working files (screenshots, direction sheets)
+.taste-skill/
