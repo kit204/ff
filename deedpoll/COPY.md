@@ -34,7 +34,7 @@ How it works · Prices · Questions
 
 **Heading:** Accepted where it counts
 
-**Intro:** A deed poll is the legal record of your change of name in England, Wales and Northern Ireland. These are the places most people update first, and what each one will ask you for. Every order comes with our free e-book covering each of them step by step. If any of them refuses your deed poll, we refund you in full.
+**Intro:** A deed poll is the legal record of your change of name in England, Wales and Northern Ireland. We don't make deed polls for people living in Scotland, which has its own process. These are the places most people update first, and what each one will ask you for. Every order comes with our free e-book covering each of them step by step. If any of them refuses your deed poll, we refund you in full.
 
 | Where | Organisation | What it updates | What to send |
 |---|---|---|---|
@@ -78,7 +78,7 @@ Send your originals to the passport office, DVLA and your bank. Our free e-book,
 | Free e-book: who to contact and how | Included | Included | Included |
 | Letters to tell 40+ organisations | Not included | Included, ready to fill in | Included, filled in for you |
 | Reprints if you lose one | £3 each | One free, within a year | Unlimited, within a year |
-| Help | Email | Email and phone | Priority phone line |
+| Help | Email | Email | Priority email, answered first |
 | Button | Choose Essential | Choose Complete | Choose Premium |
 
 **Note under the table:** Prices include printing and the envelope. Postage is £2.99 by 2nd class or £10 next day. Children's deed polls cost the same. Read our guarantee.
@@ -101,7 +101,7 @@ Send your originals to the passport office, DVLA and your bank. Our free e-book,
 
 **Step 2: Details**
 - Question: Where do you live?
-- Hint: Your address appears on the deed and is where we post it.
+- Hint: Your address appears on the deed and is where we post it. We make deed polls for people living in England, Wales and Northern Ireland.
 - Address / Town or city / Postcode
 - Is the person changing their name a British citizen? Yes / No. Hint: This changes one line of the wording. Deed polls are valid for any nationality.
 - Email. Hint: For your receipt, a proof to check, and tracking.
@@ -117,7 +117,9 @@ Send your originals to the passport office, DVLA and your bank. Our free e-book,
 - E-book note: Every package comes with our free e-book: which organisations to contact about your new name, what each one needs, and how to do it. We email it to you as soon as you order.
 - Total
 - Button: Continue to secure payment, £[total]
-- Small print: Guaranteed accepted, or your money back. You'll see a proof by email before we print, and if something's wrong, we fix it free. Our guarantee · Refunds
+- Small print: Guaranteed accepted, or your money back. You'll see a proof by email before we print, and if something's wrong, we fix it free. Our guarantee · Refunds · Terms
+- Security line (under the button): Secure payment, encrypted with SSL. Your card details go straight to our payment provider and are never stored by us.
+- Payment logos: Visa · Mastercard · American Express · Apple Pay · Google Pay
 
 **Error messages**
 - Please enter the full current name, first name and surname.
@@ -125,6 +127,7 @@ Send your originals to the passport office, DVLA and your bank. Our free e-book,
 - Please enter the first line of your address.
 - Please enter your town.
 - Please enter a UK postcode.
+- (Scottish postcode) Sorry, we can't make deed polls for addresses in Scotland. Scotland has its own process for changing a name.
 - Please enter a valid email address.
 
 **Deed preview caption:** A preview of your deed poll. Your names and address update as you type.
@@ -168,6 +171,9 @@ You don't have to explain why. Add a middle name, drop one, fix a spelling, or c
 **Is a deed poll from you legally valid?**
 Yes. In England, Wales and Northern Ireland you can change your name by signing a deed poll in front of a witness. Ours is that document, worded the way HM Passport Office and DVLA expect. It becomes legal the moment you and your witness sign it.
 
+**Do you make deed polls for Scotland?**
+No. Scotland has its own way of recording a change of name, so we only make deed polls for people who live in England, Wales or Northern Ireland. If you live in Scotland, the National Records of Scotland can tell you how it works there.
+
 **Do I need a solicitor or a court?**
 No. An ordinary, unenrolled deed poll is accepted by government offices, banks and employers. Enrolling it at the Royal Courts of Justice is optional, costs more, and publishes your old and new names in The Gazette, a public record anyone can search.
 
@@ -196,9 +202,9 @@ Offices usually want to see an original, not a photocopy, and some keep it for w
 
 ### Footer
 
-hello@simplydeedpoll.co.uk · 020 0000 0000 *(placeholder)* · Monday to Friday, 9am to 5:30pm
+hello@simplydeedpoll.co.uk · Monday to Friday, 9am to 5:30pm
 
-Links: Make a deed poll · Prices · How it works · Where it's accepted · Reasons people change · Questions · Our guarantee · Refund policy · Privacy policy · Contact
+Links: Make a deed poll · Prices · How it works · Where it's accepted · Reasons people change · Questions · Our guarantee · Refund policy · Terms and conditions · Privacy policy · Contact
 
 Legal line: Simply Deed Poll, making deed polls since 2016. We prepare documents; we aren't a law firm and don't give legal advice.
 
@@ -304,6 +310,80 @@ Nothing in this policy affects your statutory rights. If something we supply is 
 
 ---
 
+## Terms and conditions
+
+The terms that apply when you order a deed poll from us, written as plainly as we can.
+
+Last updated 9 December 2026
+
+### Who we are
+
+Simply Deed Poll is a trading name of [company legal name], a company registered in England and Wales under company number [number]. Our registered office is [address]. You can contact us at hello@simplydeedpoll.co.uk.
+
+We prepare and print deed poll documents. We are not a law firm and we don't give legal advice.
+
+### Who can order
+
+You can order a deed poll for yourself if you are 16 or over, or for a child under 16 if you have parental responsibility for them. Everyone with parental responsibility must agree to a child's change of name.
+
+We only make deed polls for people who live in England, Wales or Northern Ireland. Scotland has its own process for changing a name, so we can't accept orders for addresses in Scotland.
+
+### What we do and what you do
+
+We word your deed poll from the details you give us, email you a proof to check, then print and post the originals in the package you chose.
+
+Your change of name becomes legal when you sign the deed poll in front of an adult witness who isn't a relative or your partner. You are responsible for signing it correctly and for giving us details that are true and spelled the way you want them.
+
+### Your order
+
+When you pay, we email you an order confirmation. That email is when our contract with you begins.
+
+We may refuse an order if the new name is offensive, impossible to pronounce, includes numbers or symbols, or appears to be chosen to deceive or commit fraud. If we refuse an order, we refund you in full.
+
+### Prices and payment
+
+Our prices are shown in pounds sterling on our website and at checkout. [Prices include VAT. / We are not registered for VAT.] You pay the full amount when you order. Payments are handled by [payment provider]; we never see or store your full card details.
+
+If we make an obvious mistake in a price, we will tell you before we print and you can cancel for a full refund.
+
+### Delivery
+
+We post to the address on your order. 2nd class post usually arrives in 2 to 3 working days after dispatch. Next-day delivery is tracked and arrives the next working day after dispatch, apart from Royal Mail delays outside our control.
+
+If your order is lost in the post, our guarantee explains how we replace it.
+
+### Cancelling and refunds
+
+You can cancel for a full refund at any time before we print. Because each deed poll is made with your own details, the 14-day right to cancel doesn't apply once it has been printed. Our refund policy has the details.
+
+### Our guarantee
+
+Every deed poll is guaranteed to be accepted. If an organisation refuses it, we refund you in full or reprint it free. Our guarantee sets out how it works and what it doesn't cover.
+
+### The free e-book
+
+The e-book that comes with your order is for your own personal use. Please don't copy, share or sell it.
+
+### Our responsibility to you
+
+If we don't keep to these terms, we are responsible for loss or damage you suffer that is a foreseeable result of that. We aren't responsible for loss that wasn't foreseeable, for business losses, or for delays caused by events outside our control.
+
+Nothing in these terms limits our liability for death or personal injury caused by our negligence, for fraud, or for anything else the law doesn't allow us to limit. Your statutory rights, including under the Consumer Rights Act 2015, are not affected.
+
+### Complaints
+
+If you're unhappy with anything, email hello@simplydeedpoll.co.uk with your order number. We reply within [5] working days.
+
+### The law that applies
+
+These terms are governed by the law of England and Wales. You can bring legal proceedings in the courts of England and Wales, or in Northern Ireland if you live there.
+
+### Changes to these terms
+
+We may update these terms from time to time. The terms that apply to your order are the ones shown on this page when you placed it.
+
+---
+
 ## Privacy policy
 
 
@@ -327,9 +407,9 @@ For any privacy question, email hello@simplydeedpoll.co.uk.
 - Your current and new full names, and for a child's deed poll, the child's names and the parent's name.
 - Your postal address, which is printed on the deed poll and used to post it to you.
 - Whether the person changing their name is a British citizen, which changes one line of the wording.
-- Your email address, and your phone number if you give it to us.
+- Your email address.
 - Your order: the package, delivery option and amount paid.
-- Messages you send us, and notes of phone calls.
+- Messages you send us.
 
 Card payments are handled by our payment provider, [payment provider, e.g. Stripe]. We never see or store your full card number.
 
@@ -394,4 +474,4 @@ We will post any changes on this page and update the date at the top.
 
 ---
 
-*Anything in [square brackets] on the privacy page must be filled in with your company details before launch.*
+*Anything in [square brackets] on the terms and privacy pages must be filled in with your company details before launch.*

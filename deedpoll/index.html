@@ -55,7 +55,7 @@
 <!-- ============ PROOF: ACCEPTED BY ============ -->
 <section class="proof" id="accepted" aria-labelledby="accepted-h">
   <h2 id="accepted-h" class="stepped"><span>Accepted</span><span>where it counts</span></h2>
-  <p class="proof-intro">A deed poll is the legal record of your change of name in England, Wales and Northern Ireland. These are the places most people update first, and what each one will ask you for. Every order comes with our free e-book covering each of them step by step. If any of them refuses your deed poll, we refund you in full.</p>
+  <p class="proof-intro">A deed poll is the legal record of your change of name in England, Wales and Northern Ireland. We don't make deed polls for people living in Scotland, which has its own process. These are the places most people update first, and what each one will ask you for. Every order comes with our free e-book covering each of them step by step. If any of them refuses your deed poll, we refund you in full.</p>
   <table class="accept-table">
     <thead>
       <tr><th scope="col">Where</th><th scope="col">Organisation</th><th scope="col">What it updates</th><th scope="col">What to send</th></tr>
@@ -121,7 +121,7 @@
       <tr><th scope="row">Free e-book: who to contact and how</th><td>Included</td><td class="rec">Included</td><td>Included</td></tr>
       <tr><th scope="row">Letters to tell 40+ organisations</th><td>Not included</td><td class="rec">Included, ready to fill in</td><td>Included, filled in for you</td></tr>
       <tr><th scope="row">Reprints if you lose one</th><td>£3 each</td><td class="rec">One free, within a year</td><td>Unlimited, within a year</td></tr>
-      <tr><th scope="row">Help</th><td>Email</td><td class="rec">Email and phone</td><td>Priority phone line</td></tr>
+      <tr><th scope="row">Help</th><td>Email</td><td class="rec">Email</td><td>Priority email, answered first</td></tr>
       <tr class="plans-cta">
         <td><p class="plans-note">Prices include printing and the envelope. Postage is £2.99 by 2nd class or £10 next day. Children's deed polls cost the same. <a href="guarantee.html">Read our guarantee</a>.</p></td>
         <td><a class="btn btn-line" href="#order" data-choose="essential">Choose Essential</a></td>
@@ -174,7 +174,7 @@
       <!-- details -->
       <fieldset class="step" data-step="details" hidden>
         <legend>Where do you live?</legend>
-        <p class="hint">Your address appears on the deed and is where we post it.</p>
+        <p class="hint">Your address appears on the deed and is where we post it. We make deed polls for people living in England, Wales and Northern Ireland.</p>
         <div class="field">
           <label for="addr1">Address</label>
           <input id="addr1" name="addr1" type="text" required autocomplete="address-line1">
@@ -189,7 +189,7 @@
           <div class="field">
             <label for="postcode">Postcode</label>
             <input id="postcode" name="postcode" type="text" required autocomplete="postal-code" maxlength="8">
-            <p class="error" hidden>Please enter a UK postcode.</p>
+            <p class="error" id="postcodeError" hidden>Please enter a UK postcode.</p>
           </div>
         </div>
         <div class="field">
@@ -240,7 +240,17 @@
           <button class="btn btn-accent btn-pay" type="submit" id="payBtn">Continue to secure payment</button>
           <button class="btn-text" type="button" data-back>Back</button>
         </div>
-        <p class="hint">Guaranteed accepted, or your money back. You'll see a proof by email before we print, and if something's wrong, we fix it free. <a href="guarantee.html">Our guarantee</a> · <a href="refunds.html">Refunds</a></p>
+        <div class="secure" aria-label="Payment security">
+          <p class="secure-line"><svg class="secure-lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5v11h-13V10Zm2.5 0h5V7a2.5 2.5 0 0 0-5 0Z" fill="currentColor"/></svg><span>Secure payment, encrypted with SSL. Your card details go straight to our payment provider and are never stored by us.</span></p>
+          <ul class="paymarks" aria-label="Ways to pay">
+            <li><svg viewBox="0 0 60 38" role="img" aria-label="Visa"><rect width="60" height="38" rx="4" fill="#fff"/><text x="30" y="25.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-style="italic" font-size="15" fill="#1a1f71" letter-spacing="-0.5">VISA</text></svg></li>
+            <li><svg viewBox="0 0 60 38" role="img" aria-label="Mastercard"><rect width="60" height="38" rx="4" fill="#fff"/><circle cx="24.5" cy="19" r="10" fill="#eb001b"/><circle cx="35.5" cy="19" r="10" fill="#f79e1b"/><path d="M30 10.6a10 10 0 0 1 0 16.8a10 10 0 0 1 0-16.8Z" fill="#ff5f00"/></svg></li>
+            <li><svg viewBox="0 0 60 38" role="img" aria-label="American Express"><rect width="60" height="38" rx="4" fill="#2e77bc"/><text x="30" y="17" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="8.5" fill="#fff">AMERICAN</text><text x="30" y="27" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="8.5" fill="#fff">EXPRESS</text></svg></li>
+            <li><svg viewBox="0 0 60 38" role="img" aria-label="Apple Pay"><rect width="60" height="38" rx="4" fill="#000"/><path d="M20.6 14.2c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2Zm.9 1.4c-1.4-.1-2.6.8-3.2.8-.7 0-1.7-.8-2.8-.7-1.4 0-2.8.8-3.5 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.5 2.2 2.6 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.6 1.1 0 1.8-1 2.5-2.1.8-1.2 1.1-2.3 1.1-2.4 0 0-2.2-.9-2.2-3.4 0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.5-1.6-3-1.6Z" fill="#fff"/><text x="38.5" y="24.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11" fill="#fff">Pay</text></svg></li>
+            <li><svg viewBox="0 0 60 38" role="img" aria-label="Google Pay"><rect width="60" height="38" rx="4" fill="#fff"/><text x="21" y="24.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13"><tspan fill="#4285f4">G</tspan></text><text x="38" y="24.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11" fill="#5f6368">Pay</text></svg></li>
+          </ul>
+        </div>
+        <p class="hint">Guaranteed accepted, or your money back. You'll see a proof by email before we print, and if something's wrong, we fix it free. <a href="guarantee.html">Our guarantee</a> · <a href="refunds.html">Refunds</a> · <a href="terms.html">Terms</a></p>
       </fieldset>
 
       <!-- done -->
@@ -316,6 +326,10 @@
       <p>Yes. In England, Wales and Northern Ireland you can change your name by signing a deed poll in front of a witness. Ours is that document, worded the way HM Passport Office and DVLA expect. It becomes legal the moment you and your witness sign it.</p>
     </details>
     <details>
+      <summary>Do you make deed polls for Scotland?</summary>
+      <p>No. Scotland has its own way of recording a change of name, so we only make deed polls for people who live in England, Wales or Northern Ireland. If you live in Scotland, the National Records of Scotland can tell you how it works there.</p>
+    </details>
+    <details>
       <summary>Do I need a solicitor or a court?</summary>
       <p>No. An ordinary, unenrolled deed poll is accepted by government offices, banks and employers. Enrolling it at the Royal Courts of Justice is optional, costs more, and publishes your old and new names in The Gazette, a public record anyone can search.</p>
     </details>
@@ -359,7 +373,6 @@
   <div class="foot-row">
     <ul class="foot-places">
       <li><a href="mailto:hello@simplydeedpoll.co.uk">hello@simplydeedpoll.co.uk</a></li>
-      <li><a href="tel:+442000000000">020 0000 0000</a></li>
       <li class="foot-hours">Monday to Friday, 9am to 5:30pm</li>
     </ul>
     <div class="foot-links">
@@ -376,6 +389,7 @@
       <ul>
         <li><a href="guarantee.html">Our guarantee</a></li>
         <li><a href="refunds.html">Refund policy</a></li>
+        <li><a href="terms.html">Terms and conditions</a></li>
         <li><a href="privacy.html">Privacy policy</a></li>
         <li><a href="mailto:hello@simplydeedpoll.co.uk">Contact</a></li>
       </ul>

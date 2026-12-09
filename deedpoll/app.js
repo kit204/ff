@@ -29,6 +29,8 @@
   const NAME_RE = /^[A-Za-zÀ-ÖØ-öø-ÿ'’\- ]+$/;
   const validName = (s) => NAME_RE.test(s) && s.split(" ").filter((w) => w.replace(/[-'’]/g, "").length).length >= 2;
   const POSTCODE_RE = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
+  // Scottish postcode areas (TD12 and TD15 are partly in England, so they are allowed).
+  const SCOTLAND_RE = /^(AB|DD|DG|EH|FK|G|HS|IV|KA|KW|KY|ML|PA|PH|TD|ZE)\d/i;
   const money = (n) => "£" + n.toFixed(2);
 
   /* ---------------- hero: the giant word is the new name ---------------- */
@@ -170,7 +172,13 @@
       case "oldName": case "newName": return validName(val);
       case "parentName": return !isChild() || validName(val);
       case "addr1": case "town": return val.length >= 2;
-      case "postcode": return POSTCODE_RE.test(val);
+      case "postcode": {
+        const scottish = SCOTLAND_RE.test(val) && !/^TD(12|15)\s*\d[A-Z]{2}$/i.test(val);
+        $("#postcodeError").textContent = scottish
+          ? "Sorry, we can't make deed polls for addresses in Scotland. Scotland has its own process for changing a name."
+          : "Please enter a UK postcode.";
+        return POSTCODE_RE.test(val) && !scottish;
+      }
       case "email": return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
       default: return true;
     }
