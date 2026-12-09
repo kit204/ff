@@ -296,7 +296,7 @@
       const btn = $$(".plans-cta a", table)[i];
       div.innerHTML =
         `<h3 class="mplan-head"><span>${$(".plan-name", h).textContent}</span><span>${$(".plan-price", h).textContent}</span></h3>` +
-        (rec ? `<span class="mplan-tag">Chosen by most people</span>` : "") +
+        (rec ? `<span class="mplan-tag">Enough for passport, licence and bank</span>` : "") +
         `<dl>${dl}</dl><a class="btn ${rec ? "btn-accent" : "btn-ink"}" href="#order" data-choose="${btn.dataset.choose}">${btn.textContent}</a>`;
       wrap.appendChild(div);
     });

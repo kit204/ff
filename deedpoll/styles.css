@@ -292,7 +292,7 @@ main > section, .foot { padding-left: var(--m); padding-right: var(--m); }
 
 /* ---------- cta ---------- */
 .cta { margin-top: var(--section); background: var(--ink); color: var(--bg); min-height: 90svh; padding-top: clamp(64px, 10vw, 140px); padding-bottom: 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 64px; }
-.cta h2 { font-size: clamp(3rem, 10vw, 10.5rem); max-width: 10ch; }
+.cta h2 { font-size: clamp(3rem, 9vw, 9.5rem); max-width: 13ch; }
 .cta-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
 .cta-foot p { max-width: 34ch; font-size: 1.25rem; }
 
@@ -407,8 +407,8 @@ main > section, .foot { padding-left: var(--m); padding-right: var(--m); }
   .faq details[open] { padding-bottom: 20px; }
   .faq summary { font-size: 1.1875rem; }
 
-  .cta { min-height: 60svh; }
-  .cta h2 { font-size: 14vw; }
+  .cta { min-height: 0; padding-top: 72px; gap: 48px; }
+  .cta h2 { font-size: 11vw; }
   .cta-foot .btn { width: 100%; }
   .cta-foot p { font-size: 1.0625rem; }
 
