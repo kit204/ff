@@ -104,7 +104,7 @@ Send your originals to the passport office, DVLA and your bank. Our free e-book,
 - Hint: Your address appears on the deed and is where we post it. We make deed polls for people living in England, Wales and Northern Ireland.
 - Address / Town or city / Postcode
 - Is the person changing their name a British citizen? Yes / No. Hint: This changes one line of the wording. Deed polls are valid for any nationality.
-- Email. Hint: For your receipt, a proof to check, and tracking.
+- Email. Hint: For your receipt, your free e-book and tracking.
 - Buttons: Next: choose a package / Back
 
 **Step 3: Package**
@@ -117,7 +117,7 @@ Send your originals to the passport office, DVLA and your bank. Our free e-book,
 - E-book note: Every package comes with our free e-book: which organisations to contact about your new name, what each one needs, and how to do it. We email it to you as soon as you order.
 - Total
 - Button: Continue to secure payment, £[total]
-- Small print: Guaranteed accepted, or your money back. You'll see a proof by email before we print, and if something's wrong, we fix it free. Our guarantee · Refunds · Terms
+- Small print: Please check your names and address before you pay, as we print them exactly as you enter them. Guaranteed accepted, or your money back, and if we make a mistake, we reprint it free. Our guarantee · Refunds · Terms
 - Security line (under the button): Secure payment, encrypted with SSL. Your card details go straight to our payment provider and are never stored by us.
 - Payment logos: Visa · Mastercard · American Express · Apple Pay · Google Pay
 
@@ -196,7 +196,7 @@ Offices usually want to see an original, not a photocopy, and some keep it for w
 
 **Headline:** Two minutes to a new name
 
-**Body:** Fill it in now. We email you a proof to check before anything is printed, and it's guaranteed accepted or your money back.
+**Body:** Fill it in now. A person checks every order before it's printed, and it's guaranteed accepted or your money back.
 
 **Button:** Start my deed poll
 
@@ -224,7 +224,7 @@ Last updated 9 December 2026
 ### Checked before we print
 
 
-A person reads every order before it goes to print. We email you a proof of your deed poll, and nothing is printed until the names and address are right. If you spot a mistake on the proof, tell us and we change it free.
+A person reads every order before it goes to print. If something looks wrong, such as a name spelt two different ways, we email you to check before we print. If we make a mistake in the wording or printing, we reprint it free.
 
 
 ### Accepted, or your money back
@@ -248,7 +248,7 @@ If your deed poll hasn't arrived within 10 working days of dispatch by 2nd class
 ### What the guarantee doesn't cover
 
 - A refusal because the deed poll wasn't signed and witnessed as our instructions explain, for example with a relative as the witness.
-- A refusal because details you gave us, and approved on your proof, were wrong.
+- A refusal because details you gave us were wrong.
 - A refusal because an organisation needs something besides the deed poll, such as its own application form or a photo ID.
 - Changing your mind after printing. Our refund policy explains your options.
 
@@ -272,7 +272,7 @@ Last updated 9 December 2026
 ### Before we print
 
 
-You can cancel at any time before your deed poll is printed and we will refund everything you paid, including postage. The easiest way is to reply to your proof email, or email hello@simplydeedpoll.co.uk with your order number.
+You can cancel at any time before your deed poll is printed and we will refund everything you paid, including postage. The easiest way is to email hello@simplydeedpoll.co.uk with your order number.
 
 
 ### After we print
@@ -330,7 +330,7 @@ We only make deed polls for people who live in England, Wales or Northern Irelan
 
 ### What we do and what you do
 
-We word your deed poll from the details you give us, email you a proof to check, then print and post the originals in the package you chose.
+We word your deed poll from the details you give us, check it, then print and post the originals in the package you chose. Please check your details before you pay, as we print them exactly as you enter them.
 
 Your change of name becomes legal when you sign the deed poll in front of an adult witness who isn't a relative or your partner. You are responsible for signing it correctly and for giving us details that are true and spelled the way you want them.
 
@@ -417,7 +417,7 @@ Card payments are handled by our payment provider, [payment provider, e.g. Strip
 
 ### Why we use it, and our lawful basis
 
-- **To make and post your deed poll, send your proof and e-book, and support you.** This is needed to perform our contract with you.
+- **To make and post your deed poll, send your e-book, and support you.** This is needed to perform our contract with you.
 - **To keep accounting and tax records.** This is a legal obligation.
 - **To reprint a deed poll if you ask, and to deal with any claim under our guarantee.** This is our legitimate interest in providing the service you bought.
 - **To prevent fraud and misuse of our service.** This is our legitimate interest.

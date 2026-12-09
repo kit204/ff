@@ -337,7 +337,7 @@
   if (paidRef && /^SDP-\d+$/.test(paidRef)) {
     try { sessionStorage.removeItem("sdpCart"); } catch {}
     $("#doneSummary").innerHTML = `Payment received. Your order number is <strong>${esc(paidRef)}</strong>.`;
-    $("#doneNote").textContent = "We'll email you a proof to check before we print, and your free e-book.";
+    $("#doneNote").textContent = "We'll email you your free e-book now, and post your deed poll as soon as it's printed.";
     showStep("done");
     requestAnimationFrame(() => $("#order").scrollIntoView());
   }
