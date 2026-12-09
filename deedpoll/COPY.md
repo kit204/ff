@@ -1,4 +1,4 @@
-# Deed Poll Bureau: website copy
+# Simply Deed Poll: website copy
 
 Every piece of text on the site, in page order, ready to copy and paste.
 
@@ -8,7 +8,7 @@ Every piece of text on the site, in page order, ready to copy and paste.
 
 ### Page title and description (for Google)
 
-**Page title:** Deed Poll Bureau: change your name by deed poll, online in minutes
+**Page title:** Simply Deed Poll: change your name by deed poll, online in minutes
 
 **Meta description:** Change your name by deed poll in three short steps. Checked by a person, printed on deed paper and posted to you. Accepted by HM Passport Office, DVLA, HMRC and banks. 10,000+ deed polls since 2016.
 
@@ -192,11 +192,11 @@ Offices usually want to see an original, not a photocopy, and some keep it for w
 
 ### Footer
 
-hello@deedpollbureau.co.uk · 020 0000 0000 *(placeholder)* · Monday to Friday, 9am to 5:30pm
+hello@simplydeedpoll.co.uk · 020 0000 0000 *(placeholder)* · Monday to Friday, 9am to 5:30pm
 
 Links: Make a deed poll · Prices · How it works · Where it's accepted · Reasons people change · Questions · Our guarantee · Refund policy · Privacy policy · Contact
 
-Legal line: Deed Poll Bureau, making deed polls since 2016. We prepare documents; we aren't a law firm and don't give legal advice.
+Legal line: Simply Deed Poll, making deed polls since 2016. We prepare documents; we aren't a law firm and don't give legal advice.
 
 
 ---
@@ -243,7 +243,7 @@ If your deed poll hasn't arrived within 10 working days of dispatch by 2nd class
 ### How to claim
 
 
-Email hello@deedpollbureau.co.uk with your order number and what happened. This guarantee is in addition to your legal rights as a consumer, including under the Consumer Rights Act 2015.
+Email hello@simplydeedpoll.co.uk with your order number and what happened. This guarantee is in addition to your legal rights as a consumer, including under the Consumer Rights Act 2015.
 
 
 ---
@@ -260,7 +260,7 @@ Last updated 9 December 2026
 ### Before we print
 
 
-You can cancel at any time before your deed poll is printed and we will refund everything you paid, including postage. The easiest way is to reply to your proof email, or email hello@deedpollbureau.co.uk with your order number.
+You can cancel at any time before your deed poll is printed and we will refund everything you paid, including postage. The easiest way is to reply to your proof email, or email hello@simplydeedpoll.co.uk with your order number.
 
 
 ### After we print
@@ -310,10 +310,10 @@ Last updated 9 December 2026
 ### Who we are
 
 
-Deed Poll Bureau is a trading name of [company legal name], registered in England and Wales, company number [number], registered office [address]. We are the data controller for the personal information described here. We are registered with the Information Commissioner's Office, registration number [ICO number].
+Simply Deed Poll is a trading name of [company legal name], registered in England and Wales, company number [number], registered office [address]. We are the data controller for the personal information described here. We are registered with the Information Commissioner's Office, registration number [ICO number].
 
 
-For any privacy question, email hello@deedpollbureau.co.uk.
+For any privacy question, email hello@simplydeedpoll.co.uk.
 
 
 ### What we collect

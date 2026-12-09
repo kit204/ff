@@ -464,3 +464,4 @@ main > section, .foot { padding-left: var(--m); padding-right: var(--m); }
   .legal-page .bar-links a:nth-child(1) { display: none; }
 }
 .legal > section { padding-left: 0; padding-right: 0; }
+.foot-simply { color: var(--accent); }

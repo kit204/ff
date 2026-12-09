@@ -1,4 +1,4 @@
-# Deed Poll Bureau: website
+# Simply Deed Poll: website
 
 A static site (plain HTML, CSS and JS, with no build step). Open `index.html` in a browser, or serve the folder:
 

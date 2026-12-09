@@ -1,4 +1,4 @@
-/* Deed Poll Bureau — order flow, live deed preview, motion */
+/* Simply Deed Poll — order flow, live deed preview, motion */
 (() => {
   "use strict";
   document.documentElement.classList.add("js");
@@ -264,7 +264,7 @@
         throw new Error("No checkout URL returned");
       } catch (err) {
         btn.disabled = false; updateTotal();
-        alert("Sorry, we couldn't open the payment page. Please try again, or email hello@deedpollbureau.co.uk.");
+        alert("Sorry, we couldn't open the payment page. Please try again, or email hello@simplydeedpoll.co.uk.");
         return;
       }
     }
